@@ -32,6 +32,8 @@ I’ve also written about [when an extra review step might help, and what a revi
 
 On November 15, 2026, Foresight Institute invited me to pitch *Easier to Check or Easier to Believe? Putting Evidence Beside AI Recommendations* at its Vision Weekend Idea Grant Competition. I’m exploring small grants and fellowships to run the pilot. I’d also like to hear from people who review AI-drafted work. When you flag a mistake, who can change the decision? If a colleague catches something you missed, how do you find out?
 
+On November 28, 2026, I submitted an extended abstract on evidence access and human oversight to Columbia’s *AI and the Future of Work* conference. I wrote about the workplace conversations behind it in [Once AI Enters the Workflow, the Problem Is Psychology](docs/once-ai-enters-the-workflow.md).
+
 ## Start here
 
 1. [Research questions](RESEARCH_PROGRAM.md) — how the organizational, measurement, and learning questions fit together.

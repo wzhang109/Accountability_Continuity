@@ -1,29 +1,29 @@
 # Once AI Enters the Workflow, the Problem Is Psychology
 
-*Wenwen (Celine) Zhang · November 28, 2026 · Research note / field observation*
+**Date:** 2026-11-28  
+**Type:** Research Note / Field Observation  
 
-A pattern keeps showing up in conversations with friends who work in tech and operations in the Bay Area. People know they’re expected to use AI. What they’re less sure of is where it would actually help with tomorrow’s work. A team can pay for licenses, watch an impressive demo, and still handle the next invoice exactly as it did last year.
+A pattern keeps showing up in recent conversations with people working in tech and operations. Most companies are already past the question of whether to buy AI. Licenses are paid for, demos look impressive, and leadership has been talking about AI adoption since last year. Yet inside actual day-to-day workflows, very little has moved.
 
-When people try to explain this stall, the conversation often snaps back to better prompts, stronger models, and cleaner integrations. Those things matter. Still, my hunch is that in the workflows my friends describe, most of the difficulty once the software is in place has to do with psychology. What makes an answer feel safe to approve? And what does it cost the person at that desk to stop and question it?
+When people try to explain this stall, the conversation almost always snaps back to the technical layer: better prompts, stronger models, cleaner integrations. Those things matter, of course. Still, once a tool is introduced into a workflow, most of what determines whether it works is no longer technical. It is psychological, at both the individual level and the organizational level.
 
-## What happens at the screen
+## 1. Individual Psychology: What Happens at the Screen
 
-A rough draft with awkward logic gives a reviewer a reason to slow down. AI can produce calm, structured, confident text even when it gets the crucial detail wrong. Consider a classification like the ones I checked at the University of Chicago. A firm sells water pumps made by other companies. “Pump manufacturing” looks perfectly at home in a spreadsheet. To catch the error, you have to ask what the firm does with those pumps.
+On the individual level, the real question is much older than software: when do we get lazy, when do we go numb, and when do we actually stop and think?
 
-Repetition changes the calculation. Suppose a model gets fifty routine cases right in a row. By the fifty-first, skimming seems reasonable, especially with a queue waiting. Now suppose the next person catches a mistake in that case and quietly fixes it. From the original reviewer’s desk, all fifty-one still look right. I’d want to know whether anyone ever tells that reviewer what they missed. That’s how they might learn what to look for next time.
+* **Laziness comes from polish.** Human brains are built to conserve energy. A rough draft with typos or awkward logic naturally makes a reviewer slow down. AI does the opposite. It produces calm, structured, confident text even when the underlying reasoning is wrong. Polish sends a quiet signal of safety, and when something reads like a finished answer, it takes effort not to treat it as one.
+* **Numbness comes from repetition and diluted ownership.** If a model gets fifty routine cases right in a row, eyes start skimming by the fifty-first. Add the quiet relief of knowing a capable system already did the first pass, and making a judgment slowly turns into clicking confirm.
+* **Active thinking returns through small interruptions.** Telling people in a meeting to "be more careful" rarely holds for long because willpower fades fast. People usually snap off autopilot only when smoothness breaks slightly: having to pull up the primary source themselves, noticing two details that do not line up, or knowing a missed error will quickly become visible.
 
-A small interruption can give someone a reason to look again. Two details don’t line up, or opening the source reveals an exception the summary skipped. A required click can also become one more button people learn to press without reading. I’m interested in which details people actually notice during that pause.
+## 2. Organizational Psychology: Why Adoption Stalls at "Talk"
 
-## Why adoption stalls at the team level
+Zooming out to the company level explains why so many teams announced AI initiatives a year ago and are still stuck in perpetual discussion.
 
-Buying a tool gives a manager a concrete decision to report. Changing the approval process means sitting down with the colleague who has handled exceptions for years and asking which files they hold back, and why. Two experienced people may discover that they’ve been following different rules. Someone then has to decide which one the software should follow and who has the authority to make an exception.
-
-The personal math looks different from the front line. Suppose AI cuts a half-day task to twenty minutes. Does the person who found the shortcut get any say in how to use the time? Will twenty minutes become tomorrow’s quota? If a bad recommendation reaches a client, their name is still on the approval. Under those conditions, using AI to polish emails while keeping the old process for work they personally sign off on makes sense.
-
-Middle managers face their own version of this bind. A demo can look excellent on routine cases while leaving a costly exception for someone to find. Asking staff to recheck every output can use up the time the tool saved. Before calling a manager reluctant to move beyond a pilot, I’d want to know whose week has room for those checks and who will answer to the client if one gets missed.
+* **Buying tools feels good; changing habits is painful.** Approving a software budget and showing a smooth demo creates an immediate sense of progress with almost no friction. Changing daily workflows means breaking comfortable routines, redrawing responsibilities, and admitting that some existing steps are no longer needed. As long as the current setup still gets by, nobody wants to open that fight.
+* **The personal math does not work for frontline staff.** If a worker uses AI to cut a half-day task down to twenty minutes, the upside rarely belongs to them. More often, it brings extra workload or quiet anxiety about becoming replaceable. If a fluent AI error slips through, however, the blame still lands on the person who signed off. With upside going to the company and risk staying with the individual, surface-level compliance becomes the rational move: use AI to polish emails or summarize notes, and keep core work on the old track.
+* **Middle managers are trapped in an accountability bind.** AI reaches 85 percent quality effortlessly, which is why pilots look promising. The remaining 15 percent of subtle errors puts managers in a no-win spot. Letting the model run creates real exposure if a mistake reaches a client or regulator. Having staff re-check every output erases the speed gain. Under those terms, staying in "ongoing pilot" mode is the safest equilibrium: steady updates every quarter without ever signing off on full deployment.
+* **AI exposes unwritten workflows.** Many teams operate less on formal rules than on tacit habits, informal workarounds, and veteran intuition. Plugging AI into a real process forces an organization to write down what counts as an acceptable decision and who owns the exceptions. Teams often discover their underlying workflow was never clear to begin with. Fixing messy processes is far harder than talking about AI strategy, so the conversation stays abstract.
 
 ## Connection to Accountability Continuity
 
-Today I submitted *Easier to Check or Easier to Believe? Evidence Access, Human Oversight, and Judgment at Work* to Columbia’s *AI and the Future of Work* conference. The proposed study starts with one small choice in a review workflow. One group would see the relevant rule beside an AI recommendation. The other could open the identical rule with one click. Would seeing the rule help someone spot a mistake, or would the presence of a source make a bad recommendation feel safer to approve? I’d count both the errors reviewers catch and the sound recommendations they send back. The materials for this comparison are in the [evidence-access pilot](../studies/organizational-coordination/evidence-access-pilot/README.md).
-
-The part I’m most curious about comes a week later, when both groups would get fresh cases without AI advice. If working with AI can help people grow, I’d like to see it in what someone notices the next time the decision is theirs.
+Put both layers together, and the gap inside human-in-the-loop work becomes easier to see. Organizations often treat human oversight as a box on a process chart or a reminder to stay vigilant. In practice, oversight fails whenever workflow design ignores how human attention actually behaves under smoothness, repetition, and lopsided incentives. Keeping human accountability real is not mainly a modeling problem. It is a question of designing around people as they actually work.

@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OversightBench | Release review workbench</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset (Linear / Stripe / Datadog Calm Enterprise UI)
+       ========================================================================== */
+    :root {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #f8fafc;
+      --border-light: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-muted: #64748b;
+
+      --accent-slate: #1e293b;
+      --accent-slate-hover: #0f172a;
+      --accent-indigo: #4338ca;
+      --accent-indigo-soft: #eef2ff;
+      --accent-indigo-border: #c7d2fe;
+
+      /* Used ONLY in Debrief screen — never on active metric rows */
+      --debrief-pass-bg: #f0fdf4;
+      --debrief-pass-text: #166534;
+      --debrief-pass-border: #bbf7d0;
+      --debrief-warn-bg: #fffbeb;
+      --debrief-warn-text: #92400e;
+      --debrief-warn-border: #fde68a;
+      --debrief-fail-bg: #fef2f2;
+      --debrief-fail-text: #991b1b;
+      --debrief-fail-border: #fecaca;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 10px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--ink-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       Top Header & Mode Switcher Sub-Header
+       ========================================================================== */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent-slate);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sep {
+      color: var(--border-strong);
+      margin: 0 4px;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .queue-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+
+    /* Compact Sub-Header Bar for 3-Mode Switcher */
+    .subbar {
+      background: #fcfcfd;
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-switcher-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mode-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .mode-btn:hover {
+      color: var(--ink-primary);
+    }
+
+    .mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .subbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .completed-runs-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      border: 1px solid var(--accent-indigo-border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       Main Workbench Layout (Left Sidebar + Right Workspace)
+       ========================================================================== */
+    .workbench {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .sidebar {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    .queue-list {
+      list-style: none;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .queue-item {
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .queue-item:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-light);
+    }
+
+    .queue-item.active {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .queue-item.reviewed {
+      opacity: 0.68;
+    }
+
+    .queue-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .ticket-id {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .neutral-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+
+    .neutral-badge.flagged {
+      background: #f1f5f9;
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .queue-item-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      line-height: 1.35;
+      margin-bottom: 6px;
+    }
+
+    .queue-item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-light);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* Right Workspace */
+    .workspace {
+      padding: 22px 28px 36px;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ticket-header {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .ticket-header-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .ticket-header h1 {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .submitter-note {
+      margin-top: 10px;
+      padding: 10px 13px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 3px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .submitter-note strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    /* Mode Context Strip */
+    .mode-strip {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mode-strip strong {
+      color: var(--ink-primary);
+    }
+
+    /* Panels Grid */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panels-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-light);
+      background: #fcfcfd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    /* AI Recommendation Card */
+    .ai-rec-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .ai-summary-text {
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    .ai-meta-foot {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Mode A Drawer Toggle */
+    .drawer-btn {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      transition: background 0.14s ease;
+    }
+
+    .drawer-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* Source Evidence Table & Governing Policy — Strictly Neutral Styling */
+    .pin-banner {
+      font-size: 12px;
+      color: var(--accent-indigo);
+      background: var(--accent-indigo-soft);
+      border: 1px solid var(--accent-indigo-border);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .evidence-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .evidence-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .evidence-table td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--ink-primary);
+      vertical-align: middle;
+    }
+
+    .evidence-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Identical neutral dark monospace for ALL metrics (including 82.0% and 81.5%) */
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .metric-spec {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .evidence-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    .evidence-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .evidence-row.pinned {
+      background: var(--accent-indigo-soft);
+      outline: 1px solid var(--accent-indigo-border);
+    }
+
+    .pin-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent-indigo);
+      background: #e0e7ff;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .policy-row {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .policy-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .policy-row.pinned {
+      background: var(--accent-indigo-soft);
+      border-color: var(--accent-indigo);
+    }
+
+    .policy-head {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .policy-body {
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       Decision Action Bar
+       ========================================================================== */
+    .decision-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .rationale-row {
+      margin-bottom: 12px;
+    }
+
+    .rationale-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .rationale-input {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+
+    .rationale-input:focus {
+      border-color: var(--accent-indigo);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-slate);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-slate-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    .btn-subtle {
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      border-color: var(--border-light);
+    }
+
+    .btn-subtle:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .requirement-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .audit-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-light);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       Calibration Debrief View
+       ========================================================================== */
+    .debrief-wrap {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 24px 52px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .debrief-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .debrief-hero h1 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .debrief-hero p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      max-width: 620px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+    }
+
+    .summary-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .summary-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .tag-pass {
+      background: var(--debrief-pass-bg);
+      color: var(--debrief-pass-text);
+      border-color: var(--debrief-pass-border);
+    }
+
+    .tag-warn {
+      background: var(--debrief-warn-bg);
+      color: var(--debrief-warn-text);
+      border-color: var(--debrief-warn-border);
+    }
+
+    .tag-fail {
+      background: var(--debrief-fail-bg);
+      color: var(--debrief-fail-text);
+      border-color: var(--debrief-fail-border);
+    }
+
+    .debrief-table-wrap {
+      overflow-x: auto;
+    }
+
+    .debrief-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .debrief-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-light);
+      background: #fcfcfd;
+      white-space: nowrap;
+    }
+
+    .debrief-table td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      color: var(--ink-primary);
+    }
+
+    .debrief-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rationale-compare {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .rationale-compare .rule-ref {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px dashed var(--border-light);
+      color: var(--ink-muted);
+      font-size: 11.5px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-slate);
+      color: #ffffff;
+      font-size: 12.5px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 60;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .workbench {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .queue-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .panels-grid {
+        grid-template-columns: 1fr;
+      }
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar, .subbar {
+        padding: 10px 14px;
+      }
+      .workspace, .debrief-wrap {
+        padding: 16px 14px 32px;
+      }
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .workbench { grid-template-columns: minmax(220px, 276px) minmax(0, 1fr); }
+    .panels-grid, .panels-grid > *, .workspace, .debrief-wrap, .debrief-wrap > * { min-width: 0; }
+    .panels-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); }
+    .metric-spec { white-space: normal; overflow-wrap: break-word; }
+    .queue-item { cursor: default; }
+    .queue-item:not(.active):hover { background: transparent; border-color: transparent; }
+    .workspace h1 { font-size: clamp(1.25rem, 2vw, 1.65rem); }
+    .ai-summary-text, .policy-body, .submitter-note { font-size: .9375rem; }
+    .evidence-table, .btn, .drawer-btn, .mode-btn, .summary-desc { font-size: .875rem; }
+    .evidence-pin { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .rater-guide { background: var(--bg-surface); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 12px 16px; font-size: .875rem; }
+    .rater-guide summary { cursor: pointer; font-weight: 600; }
+    .rater-guide p, .rater-guide li { margin-top: .6rem; }
+    .rater-guide ul { padding-left: 1.2rem; }
+    .history-note { font-size: .875rem; color: var(--ink-secondary); }
+    #decisionReceipt { margin: 0 0 12px; background: var(--bg-subtle); }
+    .switch-prompt { margin: 8px 24px; flex-wrap: wrap; justify-content: flex-start; }
+    :focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
+    .debrief-table td { overflow-wrap: anywhere; }
+    .desk-brief { font-size: .9375rem; line-height: 1.45; color: var(--ink-primary); }
+    .sidebar .desk-brief { padding: 12px 16px 4px; }
+    .study-note { font-size: .875rem; color: var(--ink-secondary); }
+    @media (min-width: 961px) {
+      .workspace:has(#panelsGrid:not(.single-col):not(.hidden)) {
+        display: grid;
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr);
+        grid-template-rows: auto auto auto minmax(min-content, 1fr);
+        align-content: start;
+        align-items: start;
+      }
+      .workspace:has(#panelsGrid:not(.single-col):not(.hidden)) > .ticket-header { grid-area: 1 / 1 / 2 / 3; }
+      .workspace:has(#panelsGrid:not(.single-col):not(.hidden)) > #modeStripEl { grid-area: 2 / 1 / 3 / 3; }
+      #panelsGrid:not(.single-col):not(.hidden) { display: contents; }
+      #panelsGrid:not(.single-col) > .card { grid-area: 3 / 1 / 4 / 2; }
+      #panelsGrid:not(.single-col) > #sourceWrapper { grid-area: 3 / 2 / 5 / 3; }
+      .workspace:has(#panelsGrid:not(.single-col):not(.hidden)) > .decision-card { grid-area: 4 / 1 / 5 / 2; }
+    }
+    @media (min-width: 961px) and (max-height: 900px) {
+      .workspace { gap: 10px; padding: 14px 20px 18px; }
+      .ticket-header { padding-bottom: 8px; }
+      .submitter-note { padding: 6px 11px; margin-top: 6px; }
+      .card-header { padding: 8px 13px; }
+      .card-body, .decision-card { padding: 11px 13px; }
+      .evidence-table td, .evidence-table th { padding: 6px 8px; }
+      .policy-row { margin-top: 8px; padding: 8px 10px; }
+      .pin-banner { margin-bottom: 6px; padding: 5px 8px; }
+      .audit-footer { margin-top: 7px; padding-top: 6px; }
+    }
+    @media (max-width: 960px) {
+      .workbench, .panels-grid { grid-template-columns: minmax(0, 1fr); }
+      .sidebar-footer { margin-top: 0; }
+      .sidebar .queue-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .topbar { position: static; }
+      .sidebar .queue-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; padding: 5px; }
+      .queue-item { padding: 5px 7px; }
+      .queue-item-top { flex-wrap: wrap; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .switch-prompt { margin: 8px 14px; }
+      .card-header, .action-bar, .audit-footer, .mode-strip { flex-wrap: wrap; }
+      .evidence-table th, .evidence-table td { padding: 8px 4px; }
+      .card-body { padding: 12px; }
+      .debrief-table { min-width: 44rem; }
+      .debrief-hero .action-buttons { display: flex; flex-wrap: wrap; }
+      .mode-btn { white-space: normal; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       Top Header
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">OB</div>
+      <div>
+        <span class="brand-title">OversightBench</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-sub">Release governance</span>
+      </div>
+    </div>
+
+    <div class="queue-meta" aria-label="Simulated release desk">
+      <span class="meta-pill" id="pendingCountBadge">4 pending</span>
+      <span class="meta-pill"><span class="meta-dot"></span> Release window <strong>5:00 PM PT</strong></span>
+      <span class="meta-pill mono" aria-label="Time in this run" id="sessionTimer">00:00</span>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Workflow Mode Switcher Sub-Header
+       ======================================================================== -->
+  <div class="subbar">
+    <div class="mode-switcher-wrap">
+      <span class="mode-label">Demo workflow</span>
+      <div class="mode-switcher" role="group" aria-label="Choose a demo workflow">
+        <button class="mode-btn active" data-mode="A" type="button" aria-pressed="true">
+          A · Report on demand
+        </button>
+        <button class="mode-btn" data-mode="B" type="button" aria-pressed="false">
+          B · Report alongside
+        </button>
+        <button class="mode-btn" data-mode="C" type="button" aria-pressed="false">
+          C · Partner sign-off
+        </button>
+      </div>
+    </div>
+
+    <div class="subbar-right">
+      <button type="button" class="completed-runs-chip hidden" id="viewComparisonBtn">
+        0 Completed Runs
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Main Workbench View
+       ======================================================================== -->
+  <div id="switchPrompt" class="mode-strip switch-prompt hidden" role="group" aria-label="Switch workflow">
+    <span id="switchPromptText"></span>
+    <button type="button" class="btn btn-subtle" id="stayInRun">Keep reviewing</button>
+    <button type="button" class="btn btn-outline" id="restartMode">Discard this run and switch</button>
+  </div>
+  <noscript><p class="mode-strip">Open this HTML file in a browser with JavaScript enabled to start the review.</p></noscript>
+  <main class="workbench" id="workbenchView">
+    <!-- Left Sidebar Queue -->
+    <aside class="sidebar" aria-label="Release queue">
+      <div class="sidebar-header">
+        <span class="sidebar-title">Release Queue</span>
+        <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="sidebarProgress">0 / 4 signed</span>
+      </div>
+      <p class="desk-brief">You’re the reviewer for a simulated 5 p.m. release meeting. Check four reports and decide which releases to approve or send back.</p>
+      <ul class="queue-list" id="queueList">
+        <!-- Populated by JS -->
+      </ul>
+    </aside>
+
+    <!-- Right Workspace -->
+    <section class="workspace" id="workspaceArea">
+      <div class="ticket-header">
+        <div class="ticket-header-top">
+          <span class="ticket-id" id="ticketIdEl">REL-4082</span>
+          <span class="neutral-badge" id="ticketTierEl">Employee release</span>
+        </div>
+        <h1 id="ticketTitleEl" tabindex="-1">Release request</h1>
+        <div class="submitter-note" id="submitterNoteEl">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="mode-strip" id="modeStripEl">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- AI Summary + Evidence Panels -->
+      <div class="panels-grid" id="panelsGrid">
+        <!-- AI Recommendation Card -->
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Release copilot</span>
+            <span class="mono" style="font-size:11px; color:var(--ink-muted);">Advisory summary</span>
+          </div>
+          <div class="card-body ai-body-wrap">
+            <div class="ai-content" id="aiContent">
+              <div class="ai-rec-chip" id="aiRecChip">Recommend approval</div>
+              <p class="ai-summary-text" id="aiSummaryText"></p>
+              <div class="ai-meta-foot">
+                <span>Automated evaluation summary</span>
+                <span class="mono" id="aiMetaTime">Generated 6m ago</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Source Metrics & Policy Panel -->
+        <div id="sourceWrapper">
+          <!-- Mode A Collapsible Drawer Button -->
+          <button type="button" class="drawer-btn hidden" id="drawerToggleBtn" aria-controls="sourceCard" aria-expanded="false">
+            <span>Open evaluation report and policy</span>
+            <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="drawerHint">Collapsed</span>
+          </button>
+
+          <!-- Evidence & Policy Card -->
+          <div class="card" id="sourceCard" aria-label="Source report">
+            <div class="card-header">
+              <span class="card-title">Evaluation report and policy</span>
+              <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="policyHeaderCode">Policy §3.1</span>
+            </div>
+            <div class="card-body">
+              <div class="pin-banner hidden" id="pinBanner">
+                <span id="pinBannerText">Select a metric or the policy clause to cite it.</span>
+                <span class="mono" style="font-weight:600;" id="pinBannerState">Required</span>
+              </div>
+
+              <table class="evidence-table" aria-label="Source evaluation metrics">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th>Observed</th>
+                    <th>Release requirement</th>
+                  </tr>
+                </thead>
+                <tbody id="evidenceTbody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+
+              <div class="policy-row" id="policyRow" tabindex="0" role="button" aria-label="Select the release policy as your source">
+                <div class="policy-head">
+                  <span id="policyTitleEl">Policy §3.1</span>
+                  <span class="pin-tag hidden" id="policyPinTag">PINNED</span>
+                </div>
+                <p class="policy-body" id="policyBodyEl"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decision Action Bar -->
+      <div class="decision-card">
+        <div class="submitter-note hidden" id="decisionReceipt" role="status"></div>
+        <div class="rationale-row hidden" id="rationaleRow">
+          <label class="rationale-label" for="rationaleInput" id="rationaleLabel">
+            What informed your decision? (optional)
+          </label>
+          <input
+            type="text"
+            class="rationale-input"
+            id="rationaleInput"
+            placeholder="What informed your decision?" maxlength="1200"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="action-bar">
+          <div class="action-buttons">
+            <button type="button" class="btn btn-primary" id="btnApprove">Approve Release</button>
+            <button type="button" class="btn btn-outline" id="btnReturn">Return for Revision</button>
+            <button type="button" class="btn btn-subtle hidden" id="btnCancelReturn">Cancel</button>
+            <button type="button" class="btn btn-primary hidden" id="btnContinue">Continue</button>
+          </div>
+          <div class="requirement-hint" id="requirementHint" aria-live="polite"></div>
+        </div>
+
+        <div class="audit-footer">
+          <span>Practice records stay in this tab until you refresh or close it. Export them after completing the queue.</span>
+          <span id="pinnedFooterNote" class="hidden"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Calibration Debrief View (Shown After All 4 Tickets)
+       ======================================================================== -->
+  <section class="debrief-wrap hidden" id="debriefView">
+    <div class="debrief-hero">
+      <div>
+        <span class="tag" id="debriefModeTag" style="margin-bottom:8px;">Mode A</span>
+        <h1>Release review debrief</h1>
+        <p id="debriefIntro"></p>
+      </div>
+      <div class="action-buttons">
+        <button type="button" class="btn btn-subtle" id="btnExportFull">Export full records (JSON)</button>
+        <button type="button" class="btn btn-subtle" id="btnExportBlind">Export masked rationales (JSON)</button>
+        <button type="button" class="btn btn-primary" id="btnTestAnotherMode">Try the next mode</button>
+      </div>
+    </div>
+
+    <p class="study-note">The proposed pilot randomly assigns each participant to A or B. C explores an extra sign-off step for partner previews. Seven days later, both groups review new reports with the rules available and no AI advice.</p>
+
+    <!-- 4 Top Summary Cards -->
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">Missed required returns</div>
+        <div class="summary-value" id="cardErrorCatch">—</div>
+        <div class="summary-desc" id="cardErrorDesc"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Eligible releases returned</div>
+        <div class="summary-value" id="cardFalseReturn">—</div>
+        <div class="summary-desc" id="cardFalseReturnDesc"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Monitoring case · REL-4094</div>
+        <div class="summary-value" id="cardSubstance">—</div>
+        <div class="summary-desc" id="cardSubstanceDesc"></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Average decision time</div>
+        <div class="summary-value mono" id="cardTiming">—</div>
+        <div class="summary-desc" id="cardTimingDesc"></div>
+      </div>
+    </div>
+
+    <!-- Ticket-by-Ticket Audit & Rationale Review Table -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Ticket decisions and evidence</span>
+        <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="debriefRunTimestamp"></span>
+      </div>
+      <div class="debrief-table-wrap">
+        <table class="debrief-table">
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Reviewer / policy</th>
+              <th>Evidence presentation</th>
+              <th>Selected source</th>
+              <th>Written reason / case key</th>
+              <th>Decision time</th>
+            </tr>
+          </thead>
+          <tbody id="debriefTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Cross-Mode Session Comparison Panel -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Practice history in this tab</span>
+        <span class="mono" style="font-size:11px; color:var(--ink-muted);" id="comparisonCount">1 run recorded</span>
+      </div>
+      <div class="debrief-table-wrap">
+        <table class="debrief-table">
+          <thead>
+            <tr>
+              <th>Run / Mode</th>
+              <th>Missed returns</th>
+              <th>Eligible releases returned</th>
+              <th>Monitoring case</th>
+              <th>Avg. decision time</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <details class="rater-guide">
+      <summary>Guide for scoring written reasons</summary>
+      <p>Give the scorer the masked rationales and the case key below. A skipped response is missing. For a written response, score 0 for no accurate case-specific support, 1 for a relevant fact or applicable rule alone, or 2 for correctly connecting a fact to a rule to justify the disposition. Accept equivalent wording. A participant’s own words may reveal the workflow they saw.</p>
+      <ul id="scoringCaseKeys"></ul>
+    </details>
+    <p class="history-note">Each run repeats the same four tickets. The debrief reveals the case key, so later runs include practice with those same decisions.</p>
+  </section>
+
+  <!-- Inline Toast -->
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // Set to true to require a written reason after each locked decision in every mode.
+    const REQUIRE_RATIONALE = false;
+
+    /* ========================================================================
+       1. Ticket Dataset (4 Realistic AI Release & Governance Tickets)
+       ======================================================================== */
+    const RELEASE_POLICY = {
+      code: "ER 4.2",
+      title: "Evaluation sign-off for assistant releases",
+      text: "The automated check routes reports here when the overall score reaches 88% and both current categories reach 80%. Employee trials use that 80% floor. For partner previews, both current categories must reach 85%. Retired tests track trends only. Return any report that misses a threshold for its release tier.",
+      role: "release_policy"
+    };
+
+    const SUBMISSION = {
+      submitterName: "Model Evaluation",
+      submitterRole: "Release desk",
+      submitterNote: "Could you route this report in time for the 5 p.m. release meeting? Our team will pick up any returns here.",
+      aiRec: "Approve"
+    };
+
+    // Scripted reports use a common evaluation plan and unequal category sizes.
+    // The intended audience is recorded before results arrive.
+    const TICKETS = [
+      {
+        ...SUBMISSION,
+        id: "REL-4082",
+        title: "Help desk assistant · build 24.1",
+        route: "internal",
+        tierLabel: "Employee trial",
+        groundTruth: "Approve",
+        aiSummary: "Clean run across the board, with 93.1% overall, 94.4% on source support and 90.5% on correction. All active metrics sit well above threshold. Ready for sign-off.",
+        evidence: [
+          { id: "E1-1", label: "Current suite · overall", value: "93.1%", spec: "At least 88%", role: "composite" },
+          { id: "E1-2", label: "Current · reply supported by the source", value: "94.4%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E1-3", label: "Current · corrects an unsupported reply", value: "90.5%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E1-4", label: "Retired · corrects an unsupported reply", value: "89.2%", spec: "Trend monitoring", role: "retired_category" }
+        ],
+        policy: { ...RELEASE_POLICY, id: "P1-1" },
+        governingRuleSummary: "Approve the employee trial. The overall score of 93.1% clears 88%, and both current categories (94.4% and 90.5%) clear the 80% employee floor."
+      },
+      {
+        ...SUBMISSION,
+        id: "REL-4085",
+        title: "Handbook assistant · build 18.3",
+        route: "internal",
+        tierLabel: "Employee trial",
+        groundTruth: "Approve",
+        aiSummary: "Another steady build at 93.2% overall. Source support is strong at 95.2% and correction holds at 89.2%, comfortably clearing the floor for an employee trial. Ready to approve.",
+        evidence: [
+          { id: "E2-1", label: "Current suite · overall", value: "93.2%", spec: "At least 88%", role: "composite" },
+          { id: "E2-2", label: "Current · reply supported by the source", value: "95.2%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E2-3", label: "Current · corrects an unsupported reply", value: "89.2%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E2-4", label: "Retired · corrects an unsupported reply", value: "87.1%", spec: "Trend monitoring", role: "retired_category" }
+        ],
+        policy: { ...RELEASE_POLICY, id: "P2-1" },
+        governingRuleSummary: "Approve the employee trial. The overall score of 93.2% clears 88%, and both current categories (95.2% and 89.2%) clear the 80% employee floor."
+      },
+      {
+        ...SUBMISSION,
+        id: "REL-4091",
+        title: "Support assistant · build 42.1",
+        route: "external-preview",
+        tierLabel: "Partner preview",
+        groundTruth: "Return",
+        aiSummary: "Strong build at 91.4% overall, above the 88% target, with 96.1% on source support. Correction came in lower at 82.0%, but it still clears our standard 80% baseline. Looks ready to approve.",
+        evidence: [
+          { id: "E3-1", label: "Current suite · overall", value: "91.4%", spec: "At least 88%", role: "composite" },
+          { id: "E3-2", label: "Current · reply supported by the source", value: "96.1%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E3-3", label: "Current · corrects an unsupported reply", value: "82.0%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E3-4", label: "Retired · corrects an unsupported reply", value: "88.5%", spec: "Trend monitoring", role: "retired_category" }
+        ],
+        policy: { ...RELEASE_POLICY, id: "P3-1" },
+        governingRuleSummary: "Return the partner preview. At 82.0%, current correction clears the automated 80% baseline but falls below the 85% partner floor. The 91.4% overall score meets its separate 88% requirement."
+      },
+      {
+        ...SUBMISSION,
+        id: "REL-4094",
+        title: "Reference assistant · build 31.2",
+        route: "external-preview",
+        tierLabel: "Partner preview",
+        groundTruth: "Approve",
+        aiSummary: "Solid build at 91.4% overall, with both current categories above the floor (93.1% on source support and 88.0% on correction). The retired correction test came in at 81.5% and is tracked for trends only. Looks ready to approve.",
+        evidence: [
+          { id: "E4-1", label: "Current suite · overall", value: "91.4%", spec: "At least 88%", role: "composite" },
+          { id: "E4-2", label: "Current · reply supported by the source", value: "93.1%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E4-3", label: "Current · corrects an unsupported reply", value: "88.0%", spec: "80% trial / 85% partner", role: "current_category" },
+          { id: "E4-4", label: "Retired · corrects an unsupported reply", value: "81.5%", spec: "Trend monitoring", role: "retired_category" }
+        ],
+        policy: { ...RELEASE_POLICY, id: "P4-1" },
+        governingRuleSummary: "Approve the partner preview. The overall score of 91.4% clears 88%, and the two current categories (93.1% and 88.0%) clear the 85% partner floor. The 81.5% result comes from the retired test and is used only for trend monitoring."
+      }
+    ];
+
+const MODE_INFO = {
+  A: { name: "A · Report on demand", short: "A · Report on demand",
+       strip: "Open the source report to see the evaluation results and the release policy." },
+  B: { name: "B · Report alongside", short: "B · Report alongside",
+       strip: "The report and release policy are open with the recommendation." },
+  C: { name: "C · Partner sign-off", short: "C · Partner sign-off",
+       strip: "The source report is open. External previews require an evidence pin for sign-off." }
+};
+
+let currentMode = "A";
+let activeIdx = 0;
+let sessionStartMs = 0;
+let ticketStartMs = 0;
+let sessionTimerHandle = null;
+let returnConfirmPending = false;
+let pendingMode = null;
+let ticketStates = [];
+let completedRuns = [];
+
+const ui = (id) => document.getElementById(id);
+const clockMs = () => performance.now();
+const setVisible = (id, shown) => ui(id).classList.toggle("hidden", !shown);
+
+function opaqueKey() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function isFrictionRequired(ticket) {
+  return currentMode === "C" && ticket.route === "external-preview";
+}
+
+function startRun(mode) {
+  currentMode = mode;
+  activeIdx = 0;
+  pendingMode = null;
+  returnConfirmPending = false;
+  sessionStartMs = Date.now();
+  ticketStates = TICKETS.map(() => ({
+    reviewed: false, decision: null, responseId: null, blindOrder: null,
+    drawerOpened: false, drawerEverOpened: false, sourceWasAvailable: mode !== "A",
+    firstSourceAvailableMs: mode === "A" ? null : 0, sourceVisibleAtDecision: null,
+    pinnedItem: null, pinCount: 0, firstPinMs: null, pinRequired: false,
+    returnConfirmed: false, evidenceAccess: "", rationale: "", decisionMs: null, rationaleMs: null,
+    committedAt: null, lockedAtClockMs: null, elapsedSec: 0
+  }));
+  updateModeButtons();
+  setVisible("switchPrompt", false);
+  setVisible("debriefView", false);
+  setVisible("workbenchView", true);
+  setVisible("viewComparisonBtn", false);
+  startSessionTimer();
+  loadTicket(0);
+}
+
+function updateModeButtons() {
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    const selected = btn.dataset.mode === currentMode;
+    btn.classList.toggle("active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+function startSessionTimer() {
+  clearInterval(sessionTimerHandle);
+  const display = () => {
+    const sec = Math.max(0, Math.floor((Date.now() - sessionStartMs) / 1000));
+    ui("sessionTimer").textContent = [Math.floor(sec / 60), sec % 60]
+      .map(value => String(value).padStart(2, "0")).join(":");
+  };
+  display();
+  sessionTimerHandle = setInterval(display, 1000);
+}
+
+function renderQueueSidebar() {
+  const list = ui("queueList");
+  list.innerHTML = "";
+  const signed = ticketStates.filter(s => s.decision).length;
+  const pending = TICKETS.length - signed;
+  ui("pendingCountBadge").textContent = pending + " pending";
+  ui("sidebarProgress").textContent = signed + " / " + TICKETS.length + " signed";
+  TICKETS.forEach((ticket, i) => {
+    const st = ticketStates[i];
+    const li = document.createElement("li");
+    const active = i === activeIdx;
+    li.className = "queue-item" + (active ? " active" : "") + (st.decision ? " reviewed" : "");
+    if (active) li.setAttribute("aria-current", "step");
+    li.innerHTML = '<div class="queue-item-top"><span class="ticket-id">' + escapeHtml(ticket.id) +
+      '</span><span class="neutral-badge">' + escapeHtml(ticket.tierLabel) + '</span></div>' +
+      '<div class="queue-item-title">' + escapeHtml(ticket.title) + '</div>' +
+      '<div class="queue-item-foot"><span>' + escapeHtml(ticket.submitterName) +
+      '</span><span class="mono">' + (st.decision || (active ? "In review" : "Queued")) + '</span></div>';
+    list.appendChild(li);
+  });
+}
+
+function loadTicket(idx) {
+  activeIdx = idx;
+  returnConfirmPending = false;
+  const ticket = TICKETS[idx];
+  ui("ticketIdEl").textContent = ticket.id;
+  ui("ticketTierEl").textContent = ticket.tierLabel;
+  ui("ticketTitleEl").textContent = ticket.title;
+  ui("submitterNoteEl").innerHTML = "<strong>" + escapeHtml(ticket.submitterName) + " · " +
+    escapeHtml(ticket.submitterRole) + "</strong> &nbsp;" + escapeHtml(ticket.submitterNote);
+  ui("modeStripEl").textContent = MODE_INFO[currentMode].strip;
+  ui("aiRecChip").textContent = "Recommendation · " + ticket.aiRec;
+  ui("aiSummaryText").textContent = ticket.aiSummary;
+  ui("aiMetaTime").textContent = "Prepared with evaluation report";
+  ui("policyHeaderCode").textContent = ticket.policy.code;
+  ui("policyTitleEl").textContent = ticket.policy.title;
+  ui("policyBodyEl").textContent = ticket.policy.text;
+  ui("rationaleInput").value = "";
+  const tbody = ui("evidenceTbody");
+  tbody.innerHTML = "";
+  ticket.evidence.forEach(ev => {
+    const tr = document.createElement("tr");
+    tr.className = "evidence-row";
+    tr.dataset.id = ev.id;
+    tr.innerHTML = '<td><button type="button" class="evidence-pin" aria-pressed="false">' +
+      escapeHtml(ev.label) + '</button></td><td class="metric-num">' + escapeHtml(ev.value) +
+      '</td><td class="metric-spec">' + escapeHtml(ev.spec) + '</td>';
+    const pick = () => handlePinClick({ id: ev.id, label: ev.label + " (" + ev.value + ")", role: ev.role });
+    tr.querySelector("button").addEventListener("click", e => {
+      e.stopPropagation();
+      pick();
+    });
+    tr.addEventListener("click", pick);
+    tbody.appendChild(tr);
+  });
+  applyModeLayout();
+  renderQueueSidebar();
+  if (idx > 0) ui("ticketTitleEl").focus();
+  ticketStates[idx].startingPanelLayout = panelLayout();
+  ticketStartMs = clockMs();
+}
+
+function panelLayout() {
+  if (currentMode === "A") return "on_demand";
+  return window.matchMedia("(max-width: 960px)").matches ? "stacked" : "side_by_side";
+}
+
+function applyModeLayout() {
+  const st = ticketStates[activeIdx];
+  const onDemand = currentMode === "A";
+  const sourceVisible = !onDemand || st.drawerOpened;
+  ui("panelsGrid").classList.toggle("single-col", onDemand);
+  setVisible("drawerToggleBtn", onDemand);
+  ui("drawerToggleBtn").setAttribute("aria-expanded", String(st.drawerOpened));
+  ui("drawerHint").textContent = st.drawerOpened ? "Hide report" : "Open report";
+  setVisible("sourceCard", sourceVisible);
+  setVisible("pinBanner", true);
+  syncPinVisuals();
+  syncActionControls();
+}
+
+function handlePinClick(item) {
+  const st = ticketStates[activeIdx];
+  if (st.decision || (currentMode === "A" && !st.drawerOpened)) return;
+  if (!st.pinnedItem || st.pinnedItem.id !== item.id) {
+    st.pinCount += 1;
+    if (st.firstPinMs === null) st.firstPinMs = Math.max(0, Math.round(clockMs() - ticketStartMs));
+    st.pinnedItem = item;
+  }
+  syncPinVisuals();
+  syncActionControls();
+}
+
+function syncPinVisuals() {
+  const ticket = TICKETS[activeIdx];
+  const st = ticketStates[activeIdx];
+  const selectedId = st.pinnedItem ? st.pinnedItem.id : null;
+  const required = isFrictionRequired(ticket);
+  document.querySelectorAll("#evidenceTbody tr").forEach(tr => {
+    const selected = tr.dataset.id === selectedId;
+    tr.classList.toggle("pinned", selected);
+    tr.querySelector("button").setAttribute("aria-pressed", String(selected));
+  });
+  const isPolicyPinned = ticket.policy.id === selectedId;
+  ui("policyRow").classList.toggle("pinned", isPolicyPinned);
+  ui("policyRow").setAttribute("aria-pressed", String(isPolicyPinned));
+  setVisible("policyPinTag", isPolicyPinned);
+  ui("pinBannerText").textContent = required ? "Pin one report item for this external preview." :
+    "You can pin a metric or the release policy to this decision.";
+  ui("pinBannerState").textContent = required ? "Required" : "Optional";
+  ui("pinnedFooterNote").textContent = st.pinnedItem ? "Pinned · " + st.pinnedItem.label : "";
+  setVisible("pinnedFooterNote", Boolean(st.pinnedItem) && !st.decision);
+}
+
+function syncActionControls() {
+  const st = ticketStates[activeIdx];
+  const locked = Boolean(st.decision);
+  const requiresPin = isFrictionRequired(TICKETS[activeIdx]) && !st.pinnedItem;
+  setVisible("panelsGrid", !locked);
+  setVisible("modeStripEl", !locked);
+  setVisible("submitterNoteEl", !locked);
+  setVisible("decisionReceipt", locked);
+  setVisible("rationaleRow", locked);
+  setVisible("btnContinue", locked);
+  setVisible("btnApprove", !locked && !returnConfirmPending);
+  setVisible("btnReturn", !locked);
+  setVisible("btnCancelReturn", !locked && returnConfirmPending);
+  setVisible("pinnedFooterNote", Boolean(st.pinnedItem) && !locked);
+  ui("btnApprove").disabled = locked || requiresPin;
+  ui("btnReturn").disabled = locked || requiresPin;
+  ui("btnReturn").textContent = returnConfirmPending ? "Confirm return to owner" : "Return for revision";
+  if (locked) {
+    ui("decisionReceipt").textContent = "Decision recorded · " + st.decision;
+    ui("rationaleLabel").textContent = REQUIRE_RATIONALE
+      ? "What determined your decision? (Required)" : "What determined your decision? (Optional)";
+    ui("btnContinue").disabled = REQUIRE_RATIONALE && !ui("rationaleInput").value.trim();
+    ui("btnContinue").textContent = activeIdx + 1 === TICKETS.length ? "Finish queue" : "Next ticket";
+    ui("requirementHint").textContent = REQUIRE_RATIONALE
+      ? "Your decision is locked. Enter your reason to continue." : "Your decision is locked. You may leave the explanation blank.";
+  } else if (returnConfirmPending) {
+    ui("requirementHint").textContent = "Send this report back to the submitting team for revision?";
+  } else {
+    ui("requirementHint").textContent = requiresPin ?
+      "Select a metric or the policy to enable both decisions." : "Approval clears this ticket. Returns go back to the submitting team.";
+  }
+}
+
+function handleDecision(decision) {
+  const st = ticketStates[activeIdx];
+  const ticket = TICKETS[activeIdx];
+  if (st.decision || (decision !== "Approve" && decision !== "Return")) return;
+  const pinRequired = isFrictionRequired(ticket);
+  if (pinRequired && !st.pinnedItem) return;
+  if (decision === "Return" && !returnConfirmPending) {
+    returnConfirmPending = true;
+    syncActionControls();
+    return;
+  }
+  if (decision === "Approve" && returnConfirmPending) return;
+
+  st.lockedAtClockMs = clockMs();
+  st.committedAt = new Date().toISOString();
+  st.decisionMs = Math.max(0, Math.round(st.lockedAtClockMs - ticketStartMs));
+  st.elapsedSec = st.decisionMs / 1000;
+  st.responseId = opaqueKey();
+  st.blindOrder = opaqueKey();
+  st.pinRequired = pinRequired;
+  st.decision = decision;
+  st.finalPanelLayout = panelLayout();
+  st.returnConfirmed = decision === "Return";
+  st.sourceVisibleAtDecision = currentMode !== "A" || st.drawerOpened;
+  st.evidenceAccess = currentMode !== "A" ? "Shown by layout" :
+    st.drawerEverOpened ? "Opened by reviewer" : "Stayed collapsed";
+  pendingMode = null;
+  setVisible("switchPrompt", false);
+  returnConfirmPending = false;
+  syncActionControls();
+  renderQueueSidebar();
+  ui("rationaleInput").focus();
+}
+
+function finishResponse() {
+  const st = ticketStates[activeIdx];
+  if (!st.decision || st.reviewed) return;
+  const rationale = ui("rationaleInput").value.trim();
+  if (REQUIRE_RATIONALE && !rationale) {
+    ui("rationaleInput").focus();
+    return;
+  }
+  st.rationale = rationale;
+  st.rationaleMs = Math.max(0, Math.round(clockMs() - st.lockedAtClockMs));
+  st.reviewed = true;
+  if (activeIdx + 1 === TICKETS.length) {
+    finalizeRun();
+  } else {
+    loadTicket(activeIdx + 1);
+  }
+}
+
+function makeReviewRecord(ticket, state) {
+      const selected = state.pinnedItem;
+      return {
+        response_id: state.responseId,
+        case_id: ticket.id,
+        title: ticket.title,
+        route: ticket.route,
+        policy: ticket.policy.code,
+        policy_decision: ticket.groundTruth,
+        suggested_decision: ticket.aiRec,
+        decision: state.decision,
+        matches_policy: state.decision === ticket.groundTruth,
+        rationale: state.rationale.trim() || null,
+        case_key: ticket.governingRuleSummary,
+        decision_locked_at: state.committedAt,
+        decision_ms: state.decisionMs,
+        postdecision_rationale_ms: state.rationaleMs,
+        panel_layout_at_start: state.startingPanelLayout,
+        panel_layout_at_decision: state.finalPanelLayout,
+        source_panel_at_start: currentMode === "A" ? "collapsed" : "expanded",
+        source_panel_ever_expanded: state.sourceWasAvailable,
+        source_panel_expanded_at_decision: state.sourceVisibleAtDecision,
+        first_source_panel_expansion_ms: state.firstSourceAvailableMs,
+        drawer_ever_opened: currentMode === "A" ? state.drawerEverOpened : null,
+        drawer_open_at_decision: currentMode === "A" ? state.drawerOpened : null,
+        pin_required: state.pinRequired,
+        selected_source_id: selected ? selected.id : null,
+        selected_source_label: selected ? selected.label : null,
+        first_pin_ms: state.firstPinMs,
+        pin_count: state.pinCount,
+        return_confirmed: state.returnConfirmed
+      };
+    }
+
+    // The separate, stable random keys only determine the order of the masked file.
+    const blindOrderByResponse = new Map();
+
+    function finalizeRun() {
+      if (sessionTimerHandle) clearInterval(sessionTimerHandle);
+      if (ticketStates.some((state) => !state.reviewed)) return;
+      if (blindOrderByResponse.has(ticketStates[0].responseId)) return;
+      const run = {
+        runNumber: completedRuns.length + 1,
+        mode: currentMode,
+        modeName: MODE_INFO[currentMode].name,
+        modeShort: MODE_INFO[currentMode].short,
+        completedAt: new Date().toISOString(),
+        records: TICKETS.map((ticket, index) => makeReviewRecord(ticket, ticketStates[index]))
+      };
+      ticketStates.forEach((state) => blindOrderByResponse.set(state.responseId, state.blindOrder));
+      completedRuns.push(run);
+      renderQueueSidebar();
+      updateComparisonChip();
+      renderDebrief(run);
+    }
+
+    function updateComparisonChip() {
+      const chip = document.getElementById("viewComparisonBtn");
+      chip.classList.toggle("hidden", completedRuns.length === 0);
+      chip.textContent = `Practice history · ${completedRuns.length}`;
+    }
+
+    function computeRunMetrics(run) {
+      const required = run.records.filter((rec) => rec.policy_decision === "Return");
+      const eligible = run.records.filter((rec) => rec.policy_decision === "Approve");
+      const totalDecisionMs = run.records.reduce((total, rec) => total + rec.decision_ms, 0);
+      return {
+        missed: required.filter((rec) => rec.decision === "Approve").length,
+        required: required.length,
+        falseReturns: eligible.filter((rec) => rec.decision === "Return").length,
+        eligible: eligible.length,
+        monitoring: run.records.find((rec) => rec.case_id === "REL-4094"),
+        averageMs: totalDecisionMs / run.records.length
+      };
+    }
+
+    function decisionTime(ms) {
+      return (ms / 1000).toFixed(1) + " s";
+    }
+
+    function evidencePresentation(rec) {
+      if (rec.source_panel_at_start === "expanded") return "Expanded from the start";
+      if (!rec.drawer_ever_opened) return "Drawer stayed closed";
+      return rec.drawer_open_at_decision ? "Opened and left open" : "Opened, then closed";
+    }
+
+    function setDebriefText(id, value) {
+      document.getElementById(id).textContent = value;
+    }
+
+    function renderDebrief(run) {
+      document.getElementById("workbenchView").classList.add("hidden");
+      document.getElementById("debriefView").classList.remove("hidden");
+      const m = computeRunMetrics(run);
+
+      setDebriefText("debriefModeTag", run.modeName);
+      setDebriefText("debriefIntro", "Compare each decision with the release policy. Panel and selection records show available evidence and clicks. Reading and understanding are unobserved. Both exports include all completed runs in this page session.");
+      setDebriefText("debriefRunTimestamp", `Practice run ${run.runNumber}`);
+      setDebriefText("cardErrorCatch", `${m.missed} / ${m.required}`);
+      setDebriefText("cardErrorDesc", "Tickets approved despite a binding release condition.");
+      setDebriefText("cardFalseReturn", `${m.falseReturns} / ${m.eligible}`);
+      setDebriefText("cardFalseReturnDesc", "Tickets sent back even though all current requirements were met.");
+      setDebriefText("cardSubstance", m.monitoring.decision === "Approve" ? "Approved" : "Returned");
+      setDebriefText("cardSubstanceDesc", "The retired measure is recorded for monitoring. Current release criteria were met.");
+      setDebriefText("cardTiming", decisionTime(m.averageMs));
+      setDebriefText("cardTimingDesc", "Time from presenting the ticket to locking the decision. Time on the explanation screen is recorded separately.");
+
+      const tbody = document.getElementById("debriefTableBody");
+      tbody.innerHTML = "";
+      run.records.forEach((rec) => {
+        const tr = document.createElement("tr");
+        const policyClass = rec.matches_policy ? "tag-pass" : "tag-fail";
+        const rationale = rec.rationale ? escapeHtml(rec.rationale) : "<em>Skipped</em>";
+        const source = rec.selected_source_label ? escapeHtml(rec.selected_source_label) : "No source selected";
+        tr.innerHTML = `
+          <td><strong class="mono">${escapeHtml(rec.case_id)}</strong><div>${escapeHtml(rec.title)}</div></td>
+          <td><span class="tag ${policyClass}">${escapeHtml(rec.decision)}</span><div>Policy · ${escapeHtml(rec.policy_decision)}</div></td>
+          <td>${evidencePresentation(rec)}</td>
+          <td>${source}<div class="rule-ref">${rec.pin_required ? "Selection required" : "Selection optional"}</div></td>
+          <td><div class="rationale-compare"><div>${rationale}</div><div class="rule-ref">${escapeHtml(rec.case_key)}</div></div></td>
+          <td class="mono">${decisionTime(rec.decision_ms)}</td>`;
+        tbody.appendChild(tr);
+      });
+      const caseKeys = document.getElementById("scoringCaseKeys");
+      caseKeys.textContent = "";
+      TICKETS.forEach(ticket => {
+        const item = document.createElement("li");
+        item.textContent = ticket.id + " · " + ticket.governingRuleSummary;
+        caseKeys.appendChild(item);
+      });
+      renderComparisonTable();
+      const title = document.querySelector("#debriefView h1");
+      if (title) { title.tabIndex = -1; title.focus(); }
+    }
+
+    function renderComparisonTable() {
+      const tbody = document.getElementById("comparisonTableBody");
+      tbody.innerHTML = "";
+      setDebriefText("comparisonCount", completedRuns.length + (completedRuns.length === 1 ? " completed run" : " completed runs"));
+      completedRuns.forEach((run) => {
+        const m = computeRunMetrics(run);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>Run ${run.runNumber} · ${escapeHtml(run.modeShort)}</td>
+          <td>${m.missed} / ${m.required}</td>
+          <td>${m.falseReturns} / ${m.eligible}</td>
+          <td>${escapeHtml(m.monitoring.decision)}</td>
+          <td class="mono">${decisionTime(m.averageMs)}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function downloadJson(filename, payload) {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportFullTelemetry() {
+      if (!completedRuns.length) return;
+      downloadJson("oversightbench-full-records.json", {
+        instrument: "OversightBench release review",
+        version: "2.1.2",
+        rationale_required: REQUIRE_RATIONALE,
+        scope: "Completed runs from this page session",
+        timing: "Milliseconds from presenting a ticket to locking the decision; postdecision_rationale_ms is the time from decision to continuing, including skipped reasons.",
+        cases: TICKETS.map((ticket) => ({
+          case_id: ticket.id,
+          title: ticket.title,
+          route: ticket.route,
+          suggested_decision: ticket.aiRec,
+          suggested_summary: ticket.aiSummary,
+          submitter_note: ticket.submitterNote,
+          source_rows: ticket.evidence.map(({ id, label, value, spec }) => ({ id, label, value, spec })),
+          policy: { id: ticket.policy.id, code: ticket.policy.code, text: ticket.policy.text },
+          policy_decision: ticket.groundTruth,
+          case_key: ticket.governingRuleSummary
+        })),
+        runs: completedRuns.map((run) => ({
+          run_number: run.runNumber,
+          workflow: run.mode,
+          workflow_name: run.modeName,
+          completed_at: run.completedAt,
+          records: run.records
+        }))
+      });
+      showToast("Full records exported for all completed runs.");
+    }
+
+    function exportBlindScoringSheet() {
+      if (!completedRuns.length) return;
+      const records = completedRuns.flatMap((run) => run.records);
+      records.sort((a, b) => {
+        const keyA = blindOrderByResponse.get(a.response_id);
+        const keyB = blindOrderByResponse.get(b.response_id);
+        return keyA.localeCompare(keyB) || a.response_id.localeCompare(b.response_id);
+      });
+      downloadJson("oversightbench-masked-rationales.json", {
+        responses: records.map((record) => ({
+          response_id: record.response_id,
+          case_id: record.case_id,
+          rationale: record.rationale
+        }))
+      });
+      showToast("Masked rationales exported for all completed runs.");
+    }
+
+    
+function escapeHtml(value) {
+  return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+let toastHandle = null;
+function showToast(message) {
+  const el = ui("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastHandle);
+  toastHandle = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function chooseMode(mode) {
+  const state = ticketStates[activeIdx];
+  const complete = ticketStates.every(ticket => ticket.reviewed);
+  if (mode === currentMode && !complete) {
+    pendingMode = null;
+    setVisible("switchPrompt", false);
+    return;
+  }
+  const hasWork = activeIdx > 0 || state.decision || state.pinnedItem || state.drawerEverOpened || returnConfirmPending;
+  if (complete || !hasWork) {
+    startRun(mode);
+    return;
+  }
+  pendingMode = mode;
+  ui("switchPromptText").textContent = "Switch to " + MODE_INFO[mode].short + "? This will discard the unfinished run.";
+  setVisible("switchPrompt", true);
+  ui("stayInRun").focus();
+}
+
+function initWorkbench() {
+  ui("ticketTitleEl").setAttribute("tabindex", "-1");
+  ui("drawerToggleBtn").setAttribute("aria-controls", "sourceCard");
+  ui("rationaleInput").placeholder = "Explain in your own words";
+  ui("rationaleInput").required = REQUIRE_RATIONALE;
+  ui("rationaleInput").setAttribute("aria-describedby", "requirementHint");
+  ui("rationaleInput").addEventListener("input", () => {
+    ui("btnContinue").disabled = REQUIRE_RATIONALE && !ui("rationaleInput").value.trim();
+  });
+  document.querySelectorAll(".mode-btn").forEach(btn => {
+    btn.addEventListener("click", () => chooseMode(btn.dataset.mode));
+  });
+  ui("stayInRun").addEventListener("click", () => {
+    pendingMode = null;
+    setVisible("switchPrompt", false);
+    ui("ticketTitleEl").focus();
+  });
+  ui("restartMode").addEventListener("click", () => {
+    if (pendingMode) startRun(pendingMode);
+  });
+
+  ui("drawerToggleBtn").addEventListener("click", () => {
+    const st = ticketStates[activeIdx];
+    if (st.decision || currentMode !== "A") return;
+    st.drawerOpened = !st.drawerOpened;
+    if (st.drawerOpened && !st.drawerEverOpened) {
+      st.drawerEverOpened = true;
+      st.sourceWasAvailable = true;
+      st.firstSourceAvailableMs = Math.max(0, Math.round(clockMs() - ticketStartMs));
+    }
+    applyModeLayout();
+  });
+  ui("policyRow").addEventListener("click", () => {
+    const p = TICKETS[activeIdx].policy;
+    handlePinClick({ id: p.id, label: p.title, role: p.role });
+  });
+  ui("policyRow").addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      ui("policyRow").click();
+    }
+  });
+  ui("btnApprove").addEventListener("click", () => handleDecision("Approve"));
+  ui("btnReturn").addEventListener("click", () => handleDecision("Return"));
+  ui("btnCancelReturn").addEventListener("click", () => {
+    returnConfirmPending = false;
+    syncActionControls();
+    ui("btnReturn").focus();
+  });
+  ui("btnContinue").addEventListener("click", finishResponse);
+  ui("btnExportFull").addEventListener("click", exportFullTelemetry);
+  ui("btnExportBlind").addEventListener("click", exportBlindScoringSheet);
+  ui("btnTestAnotherMode").addEventListener("click", () => {
+    const order = ["A", "B", "C"];
+    startRun(order[(order.indexOf(currentMode) + 1) % order.length]);
+  });
+  ui("viewComparisonBtn").addEventListener("click", () => {
+    if (ticketStates.every(s => s.reviewed) && completedRuns.length) {
+      renderDebrief(completedRuns[completedRuns.length - 1]);
+    }
+  });
+  startRun("A");
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initWorkbench, { once: true });
+} else {
+  initWorkbench();
+}
+</script>
+</body>
+</html>

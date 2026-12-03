@@ -1,6 +1,11 @@
 # Research status and contributions
 
-**Research update November 24, 2026 · Wenwen (Celine) Zhang**
+**Research update December 2, 2026 · Wenwen (Celine) Zhang**
+
+Publication: the November 26, 28, 30 and December 2 reading updates were published
+together on December 3, 2026, after authorization. Source understanding and
+independent human/method review remain pending. Publication adds no participant
+results and does not change the research-completion date.
 
 The November 9, 11 and 13 reading updates were published together on November 13. The
 simulation audit below was already present on remote main at the baseline read;
@@ -21,7 +26,8 @@ or research-log entries.
 | Override-rate identification example | Equation and two feasible paths with the same expected override rate | A constructive mathematical example under a binary model; no observed organizational trend |
 | Estimation and sensitivity simulations | Python, tests, configuration, CSV summaries, and figures | Synthetic data with specified truth and selected parameter values |
 | Literature and conceptual work | Reading notes, an exploratory framework, and proposals | Not a systematic review, proof of novelty, or validated theory |
-| [Evidence-access pilot design](studies/organizational-coordination/evidence-access-pilot/README.md) | Two proposed interfaces; runnable checks of fictional case allocation and synthetic examples of errors caught, correct recommendations returned, and missing decisions | No participant interface or human results. These checks verify design and arithmetic, not the effect of displaying evidence. |
+| [Evidence-access pilot design](studies/organizational-coordination/evidence-access-pilot/README.md) | Two proposed interfaces; runnable checks of fictional case allocation and synthetic examples of errors caught, correct recommendations returned, and missing decisions | No human results. The original checks verify design and arithmetic; the separately observed release-review demo below is not a completed participant study. |
+| [OversightBench release-review demo](demo/index.html) | Public simulated interface with selectable workflows and practice-record export code | Static text and selected code read and retained; not executed or usability-tested in this unit. No participant results or validated effect. |
 | Advice-timing study design | Three-arm operational draft and fictional task examples | No participants, ethics approval, registration, pilot, or empirical results |
 | Organizational coordination source reading | A published experimental workflow, bounded observational readings and an investigation episode; source versions, locators and unknown process links | AI-assisted source work, not original fieldwork, replication or evidence of reduced total coordination burden; human review pending |
 | Organizational public-document pilot | Five source-linked entries from two programs, a codebook, selection log, and reproducible file checks | Exploratory AI-assisted coding of first-party publications; no independent coding, private process records, causal effect, or AC score |
@@ -34,6 +40,42 @@ Continuity* expresses a research concern; the code does not operationalize all
 of that concern.
 
 ## Current reading exploration
+
+The [December 2 reading](readings/checking-and-work-dependencies-2026-12-02.md)
+adds seven located records, one sequence with relative order and four claim checks from
+an original organizational field study. Observation, interview explanation and
+unknown downstream outcomes are separated; departmental contrasts are not a
+randomized mechanism test. Researcher understanding and independent source/method
+review remain pending. The new public release-review demo is preserved exactly;
+its presence is not this batch's publication or evidence of an implemented human
+study. No original data, statistical replication or protocol change.
+
+The [November 30 reading](readings/learning-during-tests-and-later-retention-2026-11-30.md)
+adds eight located observations and six comparison checks about study branches,
+assessment resources and delayed response formats. Full delayed-test assistance
+policy and independent methods review remain unresolved. No new data, protocol
+or statistical replication. The newer public workflow note and conference
+submission statement were read and preserved, not published by this preparation;
+their underlying observations and illustrative quantities were not independently
+verified by this reading. Researcher understanding and independent source/method
+review remain pending. This material was prepared locally on November 30 and published in the December 3 cumulative update.
+
+The [November 28 reading](readings/generating-and-evaluating-solutions-2026-11-28.md) adds eight
+located observations and six comparison checks. It distinguishes assigned
+activities, participant-produced alternatives and the response space of a later
+outcome. Supplemental coding/test details remain unresolved after a denied
+source request. No independent recoding, replication, protocol change or new
+participant data. Researcher understanding and independent source/method review
+remain pending. The newer remote essay and its homepage links are preserved;
+this research preparation does not establish new philosophical claims.
+
+The [November 26 reading](readings/elicited-reasons-and-independent-performance-2026-11-26.md) adds eight located
+observations and six claim checks about elicited reasons, alternative provenance
+and subsequent independent performance. It proposes recording fields, not a
+new instrument. Source text was accessible in bounded sections; image/version
+checks and independent human/method review remain pending. No study or
+simulation files changed, no raw data were reanalyzed, and no new participants
+or organizational findings were added. Preparation does not imply publication.
 
 Organizations are the current primary setting for exploring recurring problems
 of organizing. This is a provisional direction, not a final theory or a claim

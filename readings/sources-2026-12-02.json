@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "sources": [
+    {
+      "id": "LLL2022",
+      "authors": [
+        "Sarah Lebovitz",
+        "Hila Lifshitz-Assaf",
+        "Natalia Levina"
+      ],
+      "title": "To Engage or Not to Engage with AI for Critical Judgments: How Professionals Deal with Opacity When Using AI for Medical Diagnosis",
+      "year": 2022,
+      "journal": "Organization Science",
+      "doi": "10.1287/orsc.2021.1549",
+      "url": "https://www.law.nyu.edu/sites/default/files/Lebovitz%2C%20Lifshitz-Assaf%2C%20Levina%2C%20Printed%20online%2C%20OrgSci2022.pdf",
+      "version": "Published Articles in Advance, January 10, 2022; NYULaw-hosted24-page PDF: cover + article pages 1–23. Later issue pagination not used.",
+      "read_scope": "Bounded methods, CT workflow, Dr. T/Dr. V/Dr. Depisodes, breast-imaging contrast and discussion/outcome limitations. Not a complete independent review.",
+      "access": "Web PDF text readable; no local source bytes/hash or figure-layout verification claimed. No full PDF republished.",
+      "locator_rule": "PDF index 1 = article page 1; index 0 is the cover. All locators refer to this online version.",
+      "method_scope": "Single-hospital ethnography and interviews; not a randomized cross-department intervention. Author clinical-performance references are not independently revalidated here.",
+      "review": "Researcher understanding and independent source/method review pending."
+    }
+  ],
+  "search_scope": "One focused original-study query after local dedup; not a systematic search.",
+  "remote_context": {
+    "path": "demo/index.html",
+    "commit": "bd3ecf1c2feff640b98467fd269e05c5484e7549",
+    "reading_scope": "Static text and selected event/export code only. Preserved exactly; not executed, rendered or endorsed as a validated study."
+  },
+  "prior_gaps_preserved": [
+    "Delayed unaided free generation",
+    "Schwartz/Martin delayed assistance policy/images",
+    "Kapur supplement/resource policy",
+    "Chi allocation/image/version",
+    "Gajos denominator/age"
+  ]
+}

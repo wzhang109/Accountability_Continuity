@@ -7,6 +7,58 @@ for present descriptions. There are no participant or private organizational
 data; an initial public-document coding pilot has now been added. Design,
 implementation, coding, and writing received substantial AI assistance.
 
+## December 3, 2026 — Publication of cumulative reading updates
+
+Published the November 26, 28, 30 and December 2 reading updates after explicit
+authorization: 16 additions, 5 modifications and no deletions. Earlier dated
+preparation entries retain their preparation-time status. The newer release-review
+demo, existing studies and simulations were preserved. Source understanding and
+independent human/method review remain pending; publication is not empirical
+validation. Research work was completed December 2.
+
+## December 2, 2026 — Checking and work dependencies
+
+Added seven located source records,one sequence with relative order and four checks
+from a bounded original field-study reading. Output exposure, checking, requests,
+waiting and downstream outcomes remain distinct;departmental differences do not
+isolate a causal mechanism. Preserved the newer remote release-review demo and
+earlier pending readings. Static demo inspection only;no execution,original data,
+statistical replication, protocol change or upload. Researcher understanding and
+independent source/method review remain pending. AI assisted selection, extraction,
+interpretation, writing and structural verification.
+
+## November 30, 2026 — Resources at assessment and later performance
+
+Added a bounded original-study reading, eight located observations and six
+claim checks. Branch, assignment unit, response format, delay and resource access
+are recorded separately. Full delayed-test assistance policy, researcher
+understanding and independent source/method review remain pending. Preserved
+newer public workflow/homepage changes and both prior pending reading batches.
+No original data, statistical replication, protocol change or upload. AI assisted
+selection, extraction, interpretation, writing and structural verification.
+
+## November 28, 2026 — Generating alternatives and evaluating solutions
+
+Added a bounded original-study reading, eight located observations and six
+claim-to-comparison checks. Activity assignment, generated alternatives,
+supplied evaluation materials and later response formats remain distinct.
+Supplemental counting/test instructions and independent review are pending.
+Preserved newer remote essay/homepage edits and merged the unpublished
+November 26 reading by baseline-checked paths. No original data, protocol changes,
+statistical replication or upload. AI assisted selection, extraction,
+interpretation, writing and structural verification.
+
+## November 26, 2026 — Elicited reasons and independent performance
+
+Added a bounded primary-source reading, eight located observations and six
+claim checks. Candidate work-review fields distinguish supplied and introduced
+options, recorded reasons, prompts, resource access and later outcomes. No
+new protocol, original data, effect estimate or statistical replication. Source
+text was accessible; image/version checks and researcher understanding and
+independent source/method review remain pending. AI assisted source selection,
+extraction, interpretation, writing and structural checks. Prepared locally;
+publication is recorded separately.
+
 ## November 22, 2026 — Written norms and accepted work
 
 Compared historical contribution and maintenance guidance with the same pandas

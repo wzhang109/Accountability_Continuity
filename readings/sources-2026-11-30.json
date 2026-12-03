@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-30",
+  "sources": [
+    {
+      "id": "SM2004",
+      "authors": [
+        "Daniel L. Schwartz",
+        "Taylor Martin"
+      ],
+      "year": 2004,
+      "title": "Inventing to Prepare for Future Learning: The Hidden Efficiency of Encouraging Original Student Production in Statistics Instruction",
+      "journal": "Cognition and Instruction",
+      "volume": "22",
+      "issue": "2",
+      "pages": "129–184",
+      "url": "https://aaalab.stanford.edu/assets/papers/2004/Inventing_to_prepare_for_future_learning.pdf",
+      "source_type": "Original published study; full PDF hosted by author laboratory at Stanford.",
+      "access": "Web PDF text accessible,56pages; no locally downloaded source bytes or hash.",
+      "read_scope": "Bounded design, assessment, results, limitations and selected Appendix C/E sections; not a complete independent review.",
+      "visual_check": "Not completed: screenshot route returned no image content. Tables/formula layout not independently verified.",
+      "locator_rule": "PDF index0 corresponds to printed129; printed page = index+129.",
+      "review_status": "Researcher understanding and independent human source/method review pending."
+    }
+  ],
+  "search_scope": "Followed prior delayed-generation gap to an accessible original study; not a systematic literature search.",
+  "legacy_access_gap": "Kapur2014 supplementary file still not retrieved or read; prior access status retained.",
+  "claims_not_established": [
+    "Delayed unaided free generation",
+    "An AI effect",
+    "Workplace transfer",
+    "A universally preferable learning workflow"
+  ],
+  "no_source_pdf_in_public_package": true
+}

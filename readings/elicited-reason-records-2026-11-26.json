@@ -1,0 +1,201 @@
+{
+  "date": "2026-11-26",
+  "date_basis": "America/Los_Angeles",
+  "research_unit": "Elicited reasons, introduced alternatives and independent subsequent performance",
+  "source_id": "CHI1994",
+  "source_observations": [
+    {
+      "id": "SE01",
+      "printed_page": 450,
+      "pdf_page_index_zero_based": [
+        11
+      ],
+      "section_or_table": "Subjects",
+      "source_observation": "Twenty-four eighth-graders: 14 prompted, 10 rereading; 11 earlier pilot students.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "reported_method_or_published_interaction"
+    },
+    {
+      "id": "SE02",
+      "printed_page": 451,
+      "pdf_page_index_zero_based": [
+        12
+      ],
+      "section_or_table": "Procedure",
+      "source_observation": "Reading used general prompts, 22 function probes, and clarification questions.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "reported_method_or_published_interaction"
+    },
+    {
+      "id": "SE03",
+      "printed_page": 455,
+      "pdf_page_index_zero_based": [
+        16
+      ],
+      "section_or_table": "Table 2",
+      "source_observation": "Table 2 separates provided text, student elaboration, experimenter follow-up, paraphrase, and coded inferences.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "reported_method_or_published_interaction"
+    },
+    {
+      "id": "SE04",
+      "printed_page": "455–456",
+      "pdf_page_index_zero_based": [
+        16,
+        17
+      ],
+      "section_or_table": "Codings of Self-explanations; Tables 2–3",
+      "source_observation": "Coarse inference coding excludes paraphrase; another project member performed proposition-level recoding.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "reported_method_or_published_interaction"
+    },
+    {
+      "id": "SE05",
+      "printed_page": 451,
+      "pdf_page_index_zero_based": [
+        12
+      ],
+      "section_or_table": "Procedure, study time",
+      "source_observation": "Mean study times were 125 versus 66 minutes, despite an intended approximate time match.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "reported_method_or_published_interaction"
+    },
+    {
+      "id": "SE06",
+      "printed_page": 451,
+      "pdf_page_index_zero_based": [
+        12
+      ],
+      "section_or_table": "Procedure, posttest",
+      "source_observation": "Sessions were at least a week apart; posttest reference to text or notes was allowed.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "reported_method_or_published_interaction"
+    },
+    {
+      "id": "SE07",
+      "printed_page": "452–454,457",
+      "pdf_page_index_zero_based": [
+        13,
+        14,
+        15,
+        18
+      ],
+      "section_or_table": "Between-group results; within-prompted analyses",
+      "source_observation": "Authors report larger pre/post gains with prompting; high/low explainer contrasts are separate within-group analyses.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "authors_reported_outcome_not_reanalysis"
+    },
+    {
+      "id": "SE08",
+      "printed_page": "453–454,459",
+      "pdf_page_index_zero_based": [
+        14,
+        15,
+        20
+      ],
+      "section_or_table": "Covert self-explanation and footnote 4",
+      "source_observation": "The unprompted group’s covert explanations were unobserved; elicitation changes the learning activity.",
+      "evidence_type": "Published original-study report; AI-assisted extraction, not independently recoded raw data.",
+      "human_source_review": "pending",
+      "evidence_layer": "authors_methodological_warning_and_unobserved_process"
+    }
+  ],
+  "focus_event": {
+    "locator": "Printed p455, Table2",
+    "event_order": [
+      "Provided sentence",
+      "Student elaboration",
+      "Experimenter clarification",
+      "Further student utterance",
+      "Authors separate paraphrase and inference units"
+    ],
+    "interpretation_boundary": "An observed, prompted articulation; not access to all silent reasoning or evidence of generating competing decisions.",
+    "locator_caution": "Use Table2/page455, not a normalized sentence number: OCR identifier requires image verification."
+  },
+  "claim_checks": [
+    {
+      "id": "CL01",
+      "tempting_claim": "A requested explanation passively reveals independent thought.",
+      "source_records": [
+        "SE02",
+        "SE08"
+      ],
+      "assessment": "Unsupported as a passive-measurement assumption.",
+      "proposed_observation": "Keep source materials, exact prompt sequence, speaker and time alongside the response; distinguish elicited from unprompted articulation.",
+      "status": "Candidate measurement question, not an adopted protocol."
+    },
+    {
+      "id": "CL02",
+      "tempting_claim": "An additional inference establishes that the reviewer found a new alternative.",
+      "source_records": [
+        "SE03",
+        "SE04"
+      ],
+      "assessment": "An inference and an independently introduced option need separate evidence.",
+      "proposed_observation": "List supplied options, user-introduced options, source-linked distinctions and unresolved provenance separately. Do not recode explanation count as alternative count.",
+      "status": "Candidate fields; no observed alternative-generation result claimed."
+    },
+    {
+      "id": "CL03",
+      "tempting_claim": "A later posttest is necessarily independent of support.",
+      "source_records": [
+        "SE06"
+      ],
+      "assessment": "Delay and resource access are different dimensions.",
+      "proposed_observation": "Record delay, available materials, actual lookups and whether a new case is used. Define the outcome before comparing studies.",
+      "status": "Design review pending; existing unaided-study protocols unchanged."
+    },
+    {
+      "id": "CL04",
+      "tempting_claim": "Differences identify the isolated effect of producing explanations.",
+      "source_records": [
+        "SE02",
+        "SE05",
+        "SE07"
+      ],
+      "assessment": "An isolated-mechanism inference is not established by this reading.",
+      "proposed_observation": "Treat time, prompting, feedback and response demands as possible co-changes. Do not relabel workflow comparisons as a pure timing or explanation mechanism.",
+      "status": "No statistical reanalysis or effect estimate."
+    },
+    {
+      "id": "CL05",
+      "tempting_claim": "Within-group high explainers form another randomized intervention.",
+      "source_records": [
+        "SE07"
+      ],
+      "assessment": "Do not equate post-hoc behavior contrasts with treatment allocation.",
+      "proposed_observation": "Keep assignment, observed behavior and outcome variables separate. Assignment mechanism was not located in the reviewed methods; randomization remains unconfirmed.",
+      "status": "Methods/independent human review pending."
+    },
+    {
+      "id": "CL06",
+      "tempting_claim": "The published coding validates an organizational judgment scale.",
+      "source_records": [
+        "SE01",
+        "SE04",
+        "SE08"
+      ],
+      "assessment": "Context and coding transfer require new justification.",
+      "proposed_observation": "A work-review trace would also need the rule, evidence access, decision rights, workload and later correction route. No workplace or AI effect is inferred here.",
+      "status": "Research question only; no automatic redesign or new score."
+    }
+  ],
+  "unknowns": [
+    "Assignment mechanism not located in reviewed methods; randomization unconfirmed.",
+    "Original recordings, full transcripts, coding files and statistical analysis were not obtained or recoded.",
+    "Reliability beyond the reported project-member recoding has not been independently assessed.",
+    "No AI-advice manipulation, organizational authority test or unassisted alternative-generation outcome established.",
+    "All researcher understanding and independent human source/method review remain pending."
+  ],
+  "AI_assistance": "Source selection, extraction, interpretation, writing and file checks; not independent human review.",
+  "original_data_added": false,
+  "protocol_changed": false,
+  "publication": "Published December 3, 2026 in the authorized cumulative update; independent source and methods review pending."
+}

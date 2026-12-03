@@ -1,0 +1,181 @@
+{
+  "date": "2026-11-30",
+  "source_id": "SM2004",
+  "source_url": "https://aaalab.stanford.edu/assets/papers/2004/Inventing_to_prepare_for_future_learning.pdf",
+  "source_observations": [
+    {
+      "id": "DR01",
+      "branch": "design_study",
+      "printed_pages": "151–155",
+      "pdf_pages_zero_based": [
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "source_paraphrase": "All Study1 pupils received IPL; the assessment experiment was embedded within it."
+    },
+    {
+      "id": "DR02",
+      "branch": "assessment_experiment",
+      "printed_pages": "153",
+      "pdf_pages_zero_based": [
+        24
+      ],
+      "source_paraphrase": "Instruction was assigned by class; test-resource presence within class."
+    },
+    {
+      "id": "DR03",
+      "branch": "assessment_experiment",
+      "printed_pages": "154–155; Appendix C,177–178",
+      "pdf_pages_zero_based": [
+        25,
+        26,
+        48,
+        49
+      ],
+      "source_paraphrase": "A worked example preceded a later transfer item."
+    },
+    {
+      "id": "DR04",
+      "branch": "assessment_experiment",
+      "printed_pages": "156–158",
+      "pdf_pages_zero_based": [
+        27,
+        28,
+        29
+      ],
+      "source_paraphrase": "The reported invention advantage appeared with the resource, not without it."
+    },
+    {
+      "id": "DR05",
+      "branch": "design_study_delayed_subset",
+      "printed_pages": "151,155,159–160",
+      "pdf_pages_zero_based": [
+        22,
+        26,
+        30,
+        31
+      ],
+      "source_paraphrase": "Thirty of95 pupils were randomly selected for one-year mean-deviation assessment."
+    },
+    {
+      "id": "DR06",
+      "branch": "design_study_item_format",
+      "printed_pages": "159–160; Appendix E,181–182",
+      "pdf_pages_zero_based": [
+        30,
+        31,
+        52,
+        53
+      ],
+      "source_paraphrase": "Symbolic-insight items asked about supplied formulas."
+    },
+    {
+      "id": "DR07",
+      "branch": "design_study_adaptiveness",
+      "printed_pages": "158; Appendix E,183–184",
+      "pdf_pages_zero_based": [
+        29,
+        54,
+        55
+      ],
+      "source_paraphrase": "The bivariate adaptiveness result concerned pre/post performance."
+    },
+    {
+      "id": "DR08",
+      "branch": "study2",
+      "printed_pages": "163–169",
+      "pdf_pages_zero_based": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "source_paraphrase": "Study2 had no delayed measures; instructional assignment had a teacher implementation error."
+    }
+  ],
+  "claim_to_comparison_checks": [
+    {
+      "id": "DC01",
+      "source_records": [
+        "DR02",
+        "DR03",
+        "DR04"
+      ],
+      "question": "Does the test allow new learning?",
+      "candidate_rule": "Record instructional condition and assessment resources separately; a resource-supported score can be relevant to work with tools."
+    },
+    {
+      "id": "DC02",
+      "source_records": [
+        "DR01",
+        "DR02",
+        "DR05"
+      ],
+      "question": "Which comparison was randomized?",
+      "candidate_rule": "Name branch, allocation unit and analyzed sample before attributing an effect; do not join the curriculum and embedded experiment into one long-term trial."
+    },
+    {
+      "id": "DC03",
+      "source_records": [
+        "DR05",
+        "DR06",
+        "DR07"
+      ],
+      "question": "Is the delayed outcome the same construct?",
+      "candidate_rule": "Record time, item and response format; retention, explaining supplied material and originating an option need separate evidence."
+    },
+    {
+      "id": "DC04",
+      "source_records": [
+        "DR03",
+        "DR05",
+        "DR07"
+      ],
+      "question": "Is later free generation demonstrably unaided?",
+      "candidate_rule": "Keep absent reporting of books, hints, feedback and help as unknown. Source locators do not fill an unreported resource policy."
+    },
+    {
+      "id": "DC05",
+      "source_records": [
+        "DR04",
+        "DR08"
+      ],
+      "question": "Does a small or unobserved contrast establish equality?",
+      "candidate_rule": "No. An equivalence claim would require a justified margin, appropriate design and analysis; none is supplied by this reading."
+    },
+    {
+      "id": "DC06",
+      "source_records": [
+        "DR01",
+        "DR02",
+        "DR08"
+      ],
+      "question": "Can this justify a workplace AI intervention?",
+      "candidate_rule": "No transfer is assumed. Identify the organizational purpose, relevant task, actual assistance and implementation before choosing a comparison."
+    }
+  ],
+  "project_inference": "These are candidate claim checks, not an adopted instrument, protocol or causal finding.",
+  "unresolved": [
+    "Full delayed-assessment administration and external-help policy not established.",
+    "Class-level assignment and implementation require independent method review.",
+    "Delayed unaided generation of new options remains an unfilled evidence gap.",
+    "No independent statistical replication or source recoding."
+  ],
+  "raw_data_added": false,
+  "statistical_reanalysis": false,
+  "protocol_changed": false,
+  "independent_human_source_and_method_review": "pending",
+  "ai_assistance": [
+    "source selection",
+    "bounded extraction",
+    "interpretation",
+    "writing",
+    "file and reference checks"
+  ]
+}

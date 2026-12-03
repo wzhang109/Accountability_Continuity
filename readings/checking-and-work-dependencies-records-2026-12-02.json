@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-02",
+  "source_id": "LLL2022",
+  "source_url": "https://www.law.nyu.edu/sites/default/files/Lebovitz%2C%20Lifshitz-Assaf%2C%20Levina%2C%20Printed%20online%2C%20OrgSci2022.pdf",
+  "source_observations": [
+    {
+      "id": "OR01",
+      "scope": "methods",
+      "printed_pages_online": "5–6",
+      "pdf_pages_zero_based": [
+        5,
+        6
+      ],
+      "source_paraphrase": "Authors studied40 radiologists across3 departments:500+ observation hours,1,000+ mixed cases and33 interviews.",
+      "evidence_boundary": "Author methods report; cases are not all AI cases or independent trials."
+    },
+    {
+      "id": "OR02",
+      "scope": "CT_workflow",
+      "printed_pages_online": "8",
+      "pdf_pages_zero_based": [
+        8
+      ],
+      "source_paraphrase": "CT review preceded AI display; experts inspected image context and prior scans.",
+      "evidence_boundary": "Observed practice summarized by authors, not a randomized sequence comparison."
+    },
+    {
+      "id": "OR03",
+      "scope": "Dr_T_episode",
+      "printed_pages_online": "8",
+      "pdf_pages_zero_based": [
+        8
+      ],
+      "source_paraphrase": "Dr. T investigated 3 AI marks, rejected 1 and incorporated 2.",
+      "evidence_boundary": "Located observed episode; no independently established clinical correctness."
+    },
+    {
+      "id": "OR04",
+      "scope": "Dr_V_outage_episode",
+      "printed_pages_online": "9",
+      "pdf_pages_zero_based": [
+        9
+      ],
+      "source_paraphrase": "Dr. V messaged and called a technician, switched cases while waiting, then reported without unavailable AI.",
+      "evidence_boundary": "Located observed sequence; formal authorization and total labor unknown."
+    },
+    {
+      "id": "OR05",
+      "scope": "breast_imaging_contrast",
+      "printed_pages_online": "11",
+      "pdf_pages_zero_based": [
+        11
+      ],
+      "source_paraphrase": "Breast-imaging professionals viewed outputs yet often disregarded them.",
+      "evidence_boundary": "Different task/tool/context; not a matched causal countercase."
+    },
+    {
+      "id": "OR06",
+      "scope": "Dr_D_bone_age_episode",
+      "printed_pages_online": "13",
+      "pdf_pages_zero_based": [
+        13
+      ],
+      "source_paraphrase": "Dr. D rereviewed images and the textbook without revising her original judgment.",
+      "evidence_boundary": "Observed attempt to reconcile; unchanged judgment does not prove absent effort."
+    },
+    {
+      "id": "OR07",
+      "scope": "outcome_boundaries",
+      "printed_pages_online": "11,16–17",
+      "pdf_pages_zero_based": [
+        11,
+        16,
+        17
+      ],
+      "source_paraphrase": "Patient-outcome accuracy remained uncertain; long-term learning required further research.",
+      "evidence_boundary": "Authors outcome limitation and future-research statement, not proof of no benefit."
+    }
+  ],
+  "located_sequence": {
+    "source_record": "OR04",
+    "steps": [
+      "AI results unavailable",
+      "Message technician",
+      "Call after no reply",
+      "Switch to another case while waiting",
+      "Learn service disrupted",
+      "Return and inspect again",
+      "Write report without AI"
+    ],
+    "timestamps": null,
+    "active_minutes": null,
+    "authorization_policy": null,
+    "patient_outcome": null,
+    "note": "Only relative order is extracted; no elapsed duration or causal outcome is reconstructed."
+  },
+  "claim_to_comparison_checks": [
+    {
+      "id": "OC01",
+      "source_records": [
+        "OR02",
+        "OR03",
+        "OR05",
+        "OR06"
+      ],
+      "question": "Does opening output establish substantive checking?",
+      "candidate_evidence": "Separate exposure, material actually inspected, relation between claims and final disposition. An unchanged answer alone cannot classify the work."
+    },
+    {
+      "id": "OC02",
+      "source_records": [
+        "OR04"
+      ],
+      "question": "Which dependency prevented or delayed the next action?",
+      "candidate_evidence": "Record requested artifact, provider, reply/wait, work switched to, and action eventually taken. Observed action is not proof of a formal permission rule."
+    },
+    {
+      "id": "OC03",
+      "source_records": [
+        "OR01",
+        "OR03",
+        "OR05",
+        "OR06"
+      ],
+      "question": "What comparison can isolate a mechanism?",
+      "candidate_evidence": "Departmental differences co-vary with task, tool, evidence and resources. Use as process contrasts; do not estimate an intervention effect from them."
+    },
+    {
+      "id": "OC04",
+      "source_records": [
+        "OR03",
+        "OR04",
+        "OR07"
+      ],
+      "question": "What outcome has actually been established?",
+      "candidate_evidence": "Keep a completed report, changed judgment, confidence, independent accuracy, recipient action and long-term learning separate. Name the organizational purpose before selecting an outcome."
+    }
+  ],
+  "unresolved": [
+    "Independent source/method coding and researcher understanding.",
+    "Formal decision authority and escalation policy for the outage.",
+    "Active work by every role, subsequent clinician action and patient outcomes.",
+    "Whether the same practices are useful in a different organizational workflow."
+  ],
+  "raw_data_added": false,
+  "statistical_reanalysis": false,
+  "protocol_changed": false,
+  "independent_human_source_and_method_review": "pending",
+  "ai_assistance": [
+    "source selection",
+    "bounded extraction",
+    "interpretation",
+    "writing",
+    "structural verification"
+  ]
+}

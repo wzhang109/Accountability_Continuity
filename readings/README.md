@@ -5,6 +5,18 @@ Organizations are the current primary setting; mechanisms and their transfer
 across contexts remain questions. These notes do not designate a completed
 study, erase earlier education interests or rename existing branches.
 
+- [December 2: checking and work dependencies](checking-and-work-dependencies-2026-12-02.md)
+- [December 2: seven records,one sequence and four checks](checking-and-work-dependencies-records-2026-12-02.json)
+- [December 2: source/version and reading scope](sources-2026-12-02.json)
+- [November 30: learning during tests and later retention](learning-during-tests-and-later-retention-2026-11-30.md)
+- [November 30 eight observations and six comparison checks](test-resource-and-delay-records-2026-11-30.json)
+- [November 30 source and access scope](sources-2026-11-30.json)
+- [November 28: generating and evaluating solutions](generating-and-evaluating-solutions-2026-11-28.md)
+- [November 28 eight observations and six comparison checks](generation-comparison-records-2026-11-28.json)
+- [November 28 source and access scope](sources-2026-11-28.json)
+- [November 26: elicited reasons and independent performance](elicited-reasons-and-independent-performance-2026-11-26.md)
+- [November 26 eight observations and six claim checks](elicited-reason-records-2026-11-26.json)
+- [November 26 source and access scope](sources-2026-11-26.json)
 - [November 24: revising a decision and learning for the next case](decision-revision-and-later-learning-2026-11-24.md)
 - [November 24 located observations and six claim checks](decision-and-learning-records-2026-11-24.json)
 - [November 24 source and version scope](sources-2026-11-24.json)

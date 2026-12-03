@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-28",
+  "date_basis": "America/Los_Angeles",
+  "unit": "Generating alternatives versus evaluating supplied solutions",
+  "source_id": "KAPUR2014",
+  "source_observations": [
+    {
+      "id": "PF01",
+      "source_id": "KAPUR2014",
+      "locator": "2.1 Participants and design;3.1 Participants and design",
+      "observation": "Two randomized studies involved 75 and 111 ninth-graders from different cohorts of one Indian private school.",
+      "evidence_layer": "reported_design",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF02",
+      "source_id": "KAPUR2014",
+      "locator": "2.1.2 Design",
+      "observation": "Students individually generated numbered solutions without help; one-hour generation and instruction phases were sequenced differently.",
+      "evidence_layer": "reported_method",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF03",
+      "source_id": "KAPUR2014",
+      "locator": "2.2.1.1 Problem-solving phase",
+      "observation": "Recorded methods included range, graphs, and deviations between successive years.",
+      "evidence_layer": "reported_process_summary",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF04",
+      "source_id": "KAPUR2014",
+      "locator": "3.1 Participants and design;3.1.1 Evaluation training",
+      "observation": "VF used six reformatted peer solutions: one evaluation example followed by evaluation of five, then instruction.",
+      "evidence_layer": "reported_comparison_activity",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF05",
+      "source_id": "KAPUR2014",
+      "locator": "2.1.4 Posttest",
+      "observation": "The immediate 40-minute test contained 19 items; normalization transfer comprised three multiple-choice items.",
+      "evidence_layer": "reported_outcome_definition",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF06",
+      "source_id": "KAPUR2014",
+      "locator": "3.2.2.2 Posttest;Note1",
+      "observation": "PF reportedly exceeded VF/DI on conceptual understanding and transfer; procedural contrasts were nonsignificant, with ceiling concerns.",
+      "evidence_layer": "authors_reported_result_not_reanalysis",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF07",
+      "source_id": "KAPUR2014",
+      "locator": "2.1.2 Design;3.2.2.2 Posttest;4 General discussion",
+      "observation": "Solution counts proxied prior-knowledge activation/differentiation; count–outcome associations were correlational.",
+      "evidence_layer": "authors_construct_interpretation_and_association",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    },
+    {
+      "id": "PF08",
+      "source_id": "KAPUR2014",
+      "locator": "4 General discussion, necessity and recency paragraphs",
+      "observation": "The author rejects failure as necessary; references to delayed tests concern other studies.",
+      "evidence_layer": "authors_claim_limit",
+      "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+      "independent_review": "pending"
+    }
+  ],
+  "comparison_trace": {
+    "PF": {
+      "activity_record": "PF02",
+      "comparison_material_record": "PF03"
+    },
+    "VF": {
+      "activity_record": "PF04"
+    },
+    "DI": {
+      "sequence_record": "PF02"
+    },
+    "later_outcome": {
+      "format_and_timing_record": "PF05",
+      "resource_access": "Not explicitly established for posttest in reviewed main text. Do not import generation-stage restrictions."
+    }
+  },
+  "claim_to_comparison_checks": [
+    {
+      "id": "CG01",
+      "question": "Does the record capture a participant-created alternative?",
+      "source_records": [
+        "PF02",
+        "PF03"
+      ],
+      "assessment": "This study has generated solution artifacts, not only an approval or explanation response.",
+      "project_limit": "A mathematical solution method is not automatically a candidate industry category. Define what makes two alternatives meaningfully distinct before counting.",
+      "pending": "Appendix A counting/deduplication criteria inaccessible; no independent recoding."
+    },
+    {
+      "id": "CG02",
+      "question": "Is evaluating supplied material an inactive baseline?",
+      "source_records": [
+        "PF04"
+      ],
+      "assessment": "The comparison includes an active evaluation demand and a worked evaluation example.",
+      "project_limit": "A proposed review comparison must specify what each condition sees, does and is taught. Do not label supplied-option review as no thought or no learning.",
+      "pending": "Full VF stimuli and training materials not read."
+    },
+    {
+      "id": "CG03",
+      "question": "Does later transfer demonstrate autonomous alternative generation?",
+      "source_records": [
+        "PF05"
+      ],
+      "assessment": "Response format and timing constrain that inference.",
+      "project_limit": "Separately record free generation versus supplied options, task novelty, delay, permitted resources and actual assistance. Generation-stage no-help rules cannot establish posttest resource rules.",
+      "pending": "Posttest permitted resources not explicit in reviewed maintext; durable unaided generation not established."
+    },
+    {
+      "id": "CG04",
+      "question": "Is generating more alternatives the randomized mechanism?",
+      "source_records": [
+        "PF01",
+        "PF02",
+        "PF07"
+      ],
+      "assessment": "Assigned activity sequences and observed solution counts are different variables.",
+      "project_limit": "Do not convert an association between counts and outcomes into an isolated causal effect of one more alternative, reflection or human-first timing.",
+      "pending": "No raw data/statistical replication or mediation audit."
+    },
+    {
+      "id": "CG05",
+      "question": "Can these findings set a workplace or AI workflow rule?",
+      "source_records": [
+        "PF01",
+        "PF04",
+        "PF06"
+      ],
+      "assessment": "Transfer across population, task, materials and stakes requires separate evidence.",
+      "project_limit": "For organizational work, specify the rule, reason for review, authority to act and downstream correction route; these experiments do not provide those observations.",
+      "pending": "No new protocol, youth generalization, organizational outcome or AI effect claimed."
+    },
+    {
+      "id": "CG06",
+      "question": "Must an unsuccessful first attempt improve learning?",
+      "source_records": [
+        "PF06",
+        "PF08"
+      ],
+      "assessment": "A universal necessity or sufficiency claim is unsupported.",
+      "project_limit": "Preserve a distinction between an intervention that includes subsequent teaching and a policy of leaving someone unsupported. Specify outcomes that could fail to improve.",
+      "pending": "Mechanism and outcome review by researcher/independent human remains pending."
+    }
+  ],
+  "remaining_gap": "Participant-generation trace is now located, but exact coding criteria and delayed new-case independent alternative-generation outcomes are not established.",
+  "AI_assistance": "Selection, located extraction, interpretation, comparison drafting and file checks.",
+  "researcher_understanding": "pending",
+  "independent_human_source_and_method_review": "pending",
+  "raw_data_added": false,
+  "statistical_reanalysis": false,
+  "protocol_changed": false,
+  "publication": "Published December 3, 2026 in the authorized cumulative update; independent source and methods review pending."
+}

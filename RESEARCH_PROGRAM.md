@@ -1,6 +1,6 @@
 # Working research questions
 
-**Wenwen (Celine) Zhang · Updated November 24, 2026**
+**Wenwen (Celine) Zhang · Updated December 2, 2026**
 
 ## From human value to a research question
 
@@ -42,6 +42,13 @@ separate. Its intervals leave active work and unfiled routes unknown. The
 adds the written norms. A stated rule, an exact commitment and recorded action
 require distinct evidence; none alone establishes reasoning quality or learning.
 
+The [December 2 field-study reading](readings/checking-and-work-dependencies-2026-12-02.md)
+adds a concrete dependency question: when a needed result is unavailable, who is
+asked, what work can proceed, and what remains unknown? The proposed observations
+separate a changed judgment from effective checking and a completed report from
+a beneficial outcome. They are not a new adopted instrument or a universal
+account of responsibility.
+
 ## What would count as helping someone develop judgment?
 
 An AI assistant might bring an option to mind that a reviewer would have overlooked. Its first suggestion might also narrow what the reviewer thinks to look for. A reviewer could check every fact behind a proposed industry code and still miss a better-fitting category. I would like to ask reviewers which alternatives they considered and which detail made a difference. That would tell us more about the reasons they can articulate than a final approval alone. It would still leave open what they considered but never mentioned.
@@ -54,6 +61,23 @@ The [November 24 audit](readings/decision-revision-and-later-learning-2026-11-24
 asks what evidence could distinguish revising this answer from learning for the
 next case, and selecting supplied alternatives from generating alternatives.
 These remain measurement questions, not an adopted new protocol or outcome.
+
+The [November 26 reading](readings/elicited-reasons-and-independent-performance-2026-11-26.md) develops candidate records for
+reasons, independently introduced options, prompts and resource use. It keeps
+intervention, recorded behavior and later outcomes separate; these fields are
+not an adopted instrument or a new claim about workplace learning.
+
+The [November 28 comparison](readings/generating-and-evaluating-solutions-2026-11-28.md) asks which
+activity, produced alternative and later outcome could support a claim about
+independent option discovery. It keeps comparison materials, evaluation training
+and subsequent instruction visible. No new protocol or general learning rule
+is adopted.
+
+The [November 30 reading](readings/learning-during-tests-and-later-retention-2026-11-30.md)
+adds branch, assessment resources and delay to these candidate checks. A useful
+decision with tools and an independently generated alternative later require
+different evidence. The organizational purpose should guide which outcome to
+study; neither is imposed as a universal measure. No design is changed.
 
 ## Purpose and evaluation
 

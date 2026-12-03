@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-28",
+  "recorded_at_utc": "2026-11-28T19:03:43.727014+00:00",
+  "source_id": "KAPUR2014",
+  "citation": "Kapur, M. (2014). Productive Failure in Learning Math. Cognitive Science,38,1008–1022.",
+  "doi": "https://doi.org/10.1111/cogs.12107",
+  "primary_full_text": "https://onlinelibrary.wiley.com/doi/full/10.1111/cogs.12107",
+  "publication_date": "2014-03-14, publisher first-publication metadata",
+  "source_type": "Published original two-experiment paper, publisher full HTML. Not a systematic review or a new publication.",
+  "reading_scope": [
+    "Study 1 participants, randomization, generation, instruction and posttest definitions",
+    "Study 1 process results",
+    "Study 2 VF materials, evaluation training and reported posttest contrasts",
+    "General discussion mechanism claims, necessity/recency qualifications and ceiling note",
+    "Supporting Information listing and one failed legacy Word access attempt"
+  ],
+  "read_limits": [
+    "No raw generation pages, full coding files, independent recoding or statistical replication.",
+    "No figure pixel verification or full stimulus reproduction.",
+    "Supplemental Word file 403 Forbidden; Appendix A/B and stimuli/table listings are not full appendix reading.",
+    "Posttestresourcepolicy was not explicit in the reviewed main text; unassisted posttest status not confirmed."
+  ],
+  "supplement": {
+    "listed_file": "cogs12107-sup-0001-AppendixA-B-FigureS1-S3-TableS1.doc",
+    "publisher_url": "https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fcogs.12107&file=cogs12107-sup-0001-AppendixA-B-FigureS1-S3-TableS1.doc",
+    "access_result": "403 Forbidden on publisher-linked route; not read or converted, no local file/hash claimed.",
+    "listed_contents": "Appendix A coding; Appendix B instruction; VF stimuli Figures S1–S3 and Table S1."
+  },
+  "search_scope": {
+    "target": "Original participant-generated alternatives plus new-case unaided outcomes.",
+    "selected": "2014 individual generation and VF comparison, distinct from 2012 collaborative/intact-class and 2015 review leads.",
+    "dedup": "No prior Kapur/cogs.12107 matches in fresh repository or pending Nov26 prepared snapshot.",
+    "not_done": "Other lead papers not treated as read cases; no claim of exhaustive search."
+  },
+  "human_review": "pending",
+  "protocol_replacement": false,
+  "private_material_included": false
+}

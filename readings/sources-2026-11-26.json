@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "recorded_at_utc": "2026-11-27T01:40:42.603310+00:00",
+  "source_id": "CHI1994",
+  "citation": "Chi, M. T. H., de Leeuw, N., Chiu, M.-H., & LaVancher, C. (1994). Eliciting Self-Explanations Improves Understanding. Cognitive Science, 18, 439–477.",
+  "doi": "https://doi.org/10.1207/s15516709cog1803_3",
+  "official_publication_metadata": "https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1803_3",
+  "university_source_url": "https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chideleeuwchiulavancher_2.pdf",
+  "university_catalog": "https://education.asu.edu/lcl/publications/chi-m-t-h-de-leeuw-n-chiu-m-h-lavancher-c-1994-eliciting-self-explanations-0",
+  "source_kind": "Original published study, university-hosted PDF; not a new publication or systematic review.",
+  "pdf_page_count": 39,
+  "bounded_reading_scope": {
+    "primary_text_read": [
+      "Abstract and introduction scope",
+      "Printed pp450–451: participants/procedure",
+      "pp452–456: group contrast/coding and Tables2–3",
+      "p457: high/low analysis definition",
+      "pp458–459: reference behavior and protocol footnote",
+      "p477: Appendix instructions"
+    ],
+    "not_full_reading": "Full mental-model analysis, all result tables, all cited studies and raw data not audited."
+  },
+  "access": {
+    "primary_text": "Web PDF extraction accessible with printed/PDF locators.",
+    "visual_page_attempts_zero_based": [
+      11,
+      12,
+      16
+    ],
+    "visual_review": "Screenshot requests returned references without inspectable pixel content; no claim of visual table/figure verification.",
+    "local_download": "Failed with DNS resolution error; no local PDF, byte hash or exact-version file archival claimed.",
+    "software": "No local PDF libraries available; no PDF was generated or edited.",
+    "version_limit": "Hosted published pagination is identifiable; exact PDF bytes/revision unverified."
+  },
+  "selection_scope": "Targeted primary-source search for participant-generated explanations or alternatives. Another tutoring paper was an abstract-level lead only, not a second completed case.",
+  "independent_review": "pending",
+  "participant_data_in_this_project": false
+}
